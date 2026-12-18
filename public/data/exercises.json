@@ -1,0 +1,1841 @@
+{
+  "title": "Linux Path Trainer",
+  "subtitle": "Beginner-friendly Linux exercises for terminal skills and Application Support (Operations)",
+  "generated": "2026-12-18",
+  "machineNote": "Made for this machine: Omarchy (Arch-based Linux), bash shell, systemd. Commands also work on most Linux systems; package/service names may differ.",
+  "howTo": [
+    "Open a terminal.",
+    "Create a safe practice folder: mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab",
+    "Read the matching linux-path.com lesson, then do the exercise here.",
+    "Type each command yourself (don't just read it).",
+    "If stuck: read the note/expectation, use man <command>, then ask for help."
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Module 1 — Getting Started: Know Your Machine",
+      "chapter": "Getting Started",
+      "siteLessons": [
+        "linuxhistory",
+        "choosingalinuxdistribution",
+        "debian",
+        "archlinux"
+      ],
+      "goal": "Learn what system you are using and how to get help. This is the first thing every support person does.",
+      "exercises": [
+        {
+          "id": "m1e1",
+          "title": "Who am I and what machine is this?",
+          "why": "Before fixing anything, you need to know: what computer is this, what OS, and who are you logged in as.",
+          "steps": [
+            {
+              "text": "Open your terminal. You should see a prompt where you can type commands. The prompt usually ends with `$`.",
+              "expect": "A blinking cursor after a prompt like `ptalwar@omarchy:~$`"
+            },
+            {
+              "text": "Find out your username (who you are logged in as).",
+              "cmd": "whoami",
+              "expect": "ptalwar (or your username)",
+              "note": "This is your Linux user account name."
+            },
+            {
+              "text": "See your current folder (called the 'working directory').",
+              "cmd": "pwd",
+              "expect": "Something like `/home/ptalwar`",
+              "note": "`pwd` means Print Working Directory."
+            },
+            {
+              "text": "See what operating system you are running.",
+              "cmd": "cat /etc/os-release",
+              "expect": "Lines showing NAME=Omarchy, ID=omarchy etc.",
+              "note": "This file describes your Linux distro."
+            },
+            {
+              "text": "See kernel and system info.",
+              "cmd": "uname -a",
+              "expect": "One long line with Linux, kernel version, x86_64...",
+              "note": "The kernel is the core of Linux. `-a` means 'show all'."
+            },
+            {
+              "text": "See your default shell (the program that reads your commands).",
+              "cmd": "echo $SHELL",
+              "expect": "/usr/bin/bash",
+              "note": "`bash` is the most common shell."
+            }
+          ],
+          "observe": "This machine is Omarchy (Arch-based Linux) using bash. Your answers may differ slightly, but the commands work on almost any Linux.",
+          "check": "Say this out loud/in notes: 'I am <user> on <OS> using <shell>, kernel <version>'.",
+          "mistakes": [
+            "Don't type the `$` — that symbol just represents the prompt.",
+            "Commands are case-sensitive: `PWD` is not the same as `pwd`."
+          ],
+          "terms": [
+            "terminal",
+            "shell",
+            "directory",
+            "kernel",
+            "distro"
+          ]
+        },
+        {
+          "id": "m1e2",
+          "title": "How to get help (the most important skill)",
+          "why": "You will not remember every command. Good operators know how to find answers quickly.",
+          "steps": [
+            {
+              "text": "Open the manual for the `ls` command.",
+              "cmd": "man ls",
+              "expect": "A help page opens. Use arrow keys or Page Up/Down to move.",
+              "note": "Press `q` to quit the manual and return to the prompt."
+            },
+            {
+              "text": "Search manual page names/descriptions for a keyword.",
+              "cmd": "man -k directory | head",
+              "expect": "A list of commands related to directories.",
+              "note": "`man -k` is like searching the manual index."
+            },
+            {
+              "text": "See a short description of a command.",
+              "cmd": "whatis ls",
+              "expect": "ls (1) - list directory contents"
+            },
+            {
+              "text": "Find where a command lives on disk.",
+              "cmd": "which ls",
+              "expect": "/usr/bin/ls (or similar)"
+            },
+            {
+              "text": "Try built-in help (works for many commands).",
+              "cmd": "ls --help | head -15",
+              "expect": "A short usage summary."
+            }
+          ],
+          "observe": "When stuck: try `man <command>`, then `<command> --help`, then search the web. On this machine you can also use linux-path.com lessons.",
+          "check": "Use `man` to find what the `-l` option does for `ls`.",
+          "mistakes": [
+            "If `man` opens, don't panic — press `q` to exit.",
+            "The `| head` shows only the first lines so output doesn't flood your screen."
+          ],
+          "terms": [
+            "man page",
+            "option/flag"
+          ]
+        },
+        {
+          "id": "m1e3",
+          "title": "Terminal basics: typing safely and fixing mistakes",
+          "why": "Small typing habits save you from big mistakes.",
+          "steps": [
+            {
+              "text": "Type this and press Enter.",
+              "cmd": "echo hello",
+              "expect": "hello",
+              "note": "`echo` simply prints text back to you."
+            },
+            {
+              "text": "Use Tab completion. Type `ech` then press the Tab key (do not press Enter yet).",
+              "expect": "It completes to `echo` (or shows options).",
+              "note": "Tab completion prevents typos."
+            },
+            {
+              "text": "Try command history. Press the Up Arrow key once.",
+              "expect": "Your previous command appears (`echo hello`).",
+              "note": "Press Enter to run it again, or Down Arrow to go back."
+            },
+            {
+              "text": "See your recent commands.",
+              "cmd": "history | tail -10",
+              "expect": "A numbered list of recent commands."
+            },
+            {
+              "text": "Practice cancel/clear: type `echo this is a mistake` but DO NOT press Enter. Then press Ctrl+U.",
+              "expect": "The line is cleared.",
+              "note": "Ctrl+U clears the current line. Ctrl+C cancels a running command."
+            }
+          ],
+          "observe": "The terminal is forgiving if you learn these shortcuts: Tab, Up Arrow, Ctrl+U, Ctrl+C, `q` to quit pagers.",
+          "check": "Clear a typed command without running it. Then re-run the last command using Up Arrow.",
+          "mistakes": [
+            "Ctrl+C stops a running command; it does not 'copy' in the terminal.",
+            "Ctrl+L clears the screen (or type `clear`)."
+          ],
+          "terms": [
+            "prompt",
+            "tab completion",
+            "history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Module 2 — Moving Around Files and Folders",
+      "chapter": "Command Line",
+      "siteLessons": [
+        "theshell",
+        "printworkingdirectorypwdcommand",
+        "changedirectorycdcommand",
+        "listdirectorieslscommand",
+        "touchcommand",
+        "filecommand",
+        "catcommand",
+        "lesscommand"
+      ],
+      "goal": "Learn to move around the Linux filesystem and look inside files. This is like learning to walk before you run.",
+      "exercises": [
+        {
+          "id": "m2e1",
+          "title": "Where am I? (pwd, ls, cd)",
+          "why": "On servers you usually have no mouse/desktop — only the terminal. You must know where you are.",
+          "steps": [
+            {
+              "text": "Show your current folder.",
+              "cmd": "pwd",
+              "expect": "/home/ptalwar",
+              "note": "You start in your home folder."
+            },
+            {
+              "text": "List files/folders here.",
+              "cmd": "ls",
+              "expect": "Names like Desktop, Projects, etc. (may vary)",
+              "note": "ls = list."
+            },
+            {
+              "text": "List with more detail.",
+              "cmd": "ls -la",
+              "expect": "A longer list including hidden files that start with `.`",
+              "note": "`-l` = long details, `-a` = show all (including hidden)."
+            },
+            {
+              "text": "Go to the root of the whole system.",
+              "cmd": "cd /",
+              "expect": "Prompt may change to show `/`",
+              "note": "`/` is the top-level folder (root). Everything starts here."
+            },
+            {
+              "text": "Confirm where you are and look around.",
+              "cmd": "pwd && ls",
+              "expect": "`/` and folders like etc, home, var, usr, tmp"
+            },
+            {
+              "text": "Go into /etc (system configuration files).",
+              "cmd": "cd /etc"
+            },
+            {
+              "text": "See a few files there.",
+              "cmd": "ls | head",
+              "expect": "A few config file names"
+            },
+            {
+              "text": "Go back to your home folder.",
+              "cmd": "cd ~",
+              "note": "`~` is a shortcut for your home folder."
+            },
+            {
+              "text": "Confirm.",
+              "cmd": "pwd",
+              "expect": "/home/ptalwar"
+            },
+            {
+              "text": "Jump back to the previous folder.",
+              "cmd": "cd -",
+              "expect": "Prints /etc and moves you there",
+              "note": "`cd -` toggles between last two folders."
+            }
+          ],
+          "observe": "Key locations: `/` root, `/home/<user>` your files, `/etc` config, `/var/log` logs, `/tmp` temporary files.",
+          "check": "Starting from `/var/log`, move to `/etc` using: `cd ../../etc` (a relative path). Then return home with one command.",
+          "mistakes": [
+            "If you get 'No such file or directory', check spelling and use `pwd` to see where you are.",
+            "`cd` with no arguments takes you home."
+          ],
+          "terms": [
+            "path",
+            "root",
+            "home",
+            "relative path",
+            "absolute path"
+          ]
+        },
+        {
+          "id": "m2e2",
+          "title": "Look inside files safely",
+          "why": "In support work you read config files and logs all day. Use safe viewers for big files.",
+          "steps": [
+            {
+              "text": "Create a practice folder for this course (safe place).",
+              "cmd": "mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab",
+              "note": "`mkdir -p` creates the folder (and parents) if missing. No error if it exists."
+            },
+            {
+              "text": "Create a small practice file.",
+              "cmd": "echo 'Hello Linux learner' > hello.txt",
+              "note": "`>` puts text into a file (creates or replaces it)."
+            },
+            {
+              "text": "Show the file contents.",
+              "cmd": "cat hello.txt",
+              "expect": "Hello Linux learner",
+              "note": "`cat` prints a file. Fine for small files."
+            },
+            {
+              "text": "See what kind of file something is.",
+              "cmd": "file /etc/os-release",
+              "expect": "ASCII text (or similar)"
+            },
+            {
+              "text": "Look at a system file safely with `less`.",
+              "cmd": "less /etc/services",
+              "expect": "A scrollable view opens",
+              "note": "Use arrows to move, `/ssh` then Enter to search, `n` for next match, `q` to quit."
+            },
+            {
+              "text": "Show first 5 lines of a file.",
+              "cmd": "head -n 5 /etc/passwd",
+              "expect": "First 5 lines"
+            },
+            {
+              "text": "Show last 5 lines of a file.",
+              "cmd": "tail -n 5 /etc/passwd",
+              "expect": "Last 5 lines"
+            }
+          ],
+          "observe": "Use `cat` for small files, `less` for big files/logs, `head`/`tail` for quick peeks.",
+          "check": "Open `/etc/services` in `less`, search for `ssh`, then quit.",
+          "mistakes": [
+            "Never `cat` a huge log file — it will flood your terminal. Use `less` or `tail`.",
+            "To exit `less`, press `q`."
+          ],
+          "terms": [
+            "cat",
+            "less",
+            "head",
+            "tail"
+          ]
+        },
+        {
+          "id": "m2e3",
+          "title": "Create, copy, move, delete (safely!)",
+          "why": "You need to manage files, but you must avoid deleting the wrong thing.",
+          "steps": [
+            {
+              "text": "Make sure you're in the practice area.",
+              "cmd": "cd /tmp/opencode/lab && pwd",
+              "expect": "/tmp/opencode/lab"
+            },
+            {
+              "text": "Make some folders.",
+              "cmd": "mkdir -p inbox outbox archive"
+            },
+            {
+              "text": "Create empty files.",
+              "cmd": "touch inbox/note1.txt inbox/note2.txt inbox/note3.txt",
+              "note": "`touch` creates an empty file if it doesn't exist."
+            },
+            {
+              "text": "Put some text in one file.",
+              "cmd": "echo 'important message' > inbox/note1.txt"
+            },
+            {
+              "text": "Copy a file.",
+              "cmd": "cp inbox/note1.txt outbox/",
+              "note": "`cp` = copy. Original stays."
+            },
+            {
+              "text": "Move (rename/move) a file.",
+              "cmd": "mv inbox/note2.txt archive/",
+              "note": "`mv` moves it. It's gone from inbox."
+            },
+            {
+              "text": "List everything recursively.",
+              "cmd": "ls -R",
+              "expect": "Shows inbox, outbox, archive contents"
+            },
+            {
+              "text": "Delete one file (with confirmation prompt).",
+              "cmd": "rm -i inbox/note3.txt",
+              "expect": "Asks: remove ...? Type `y` and Enter to confirm.",
+              "note": "`-i` asks before deleting. Good habit."
+            },
+            {
+              "text": "Try to remove a folder the wrong way (safe to fail).",
+              "cmd": "rm archive",
+              "expect": "Error: rm: cannot remove 'archive': Is a directory"
+            },
+            {
+              "text": "Remove a folder and its contents (be careful!).",
+              "cmd": "rm -r archive",
+              "note": "`-r` means recursive (folder + contents). Only use when you're sure."
+            }
+          ],
+          "observe": "Copy = `cp`, move/rename = `mv`, delete = `rm`. Deleting is permanent (no recycle bin). Practice in `/tmp/opencode/lab` only.",
+          "check": "What's the difference between `cp` and `mv`? What does `rm -i` do?",
+          "mistakes": [
+            "Double-check `pwd` before `rm`.",
+            "Avoid `rm -rf` unless you are 100% sure of the path.",
+            "`mv` can also rename: `mv old.txt new.txt`."
+          ],
+          "terms": [
+            "copy",
+            "move",
+            "delete",
+            "recursive"
+          ]
+        },
+        {
+          "id": "m2e4",
+          "title": "Find files and commands",
+          "why": "When something is broken, you need to find config files, logs, or programs.",
+          "steps": [
+            {
+              "text": "Find files named like '*.conf' under /etc (only 2 levels deep).",
+              "cmd": "find /etc -maxdepth 2 -name '*.conf' | head",
+              "expect": "A short list of .conf files"
+            },
+            {
+              "text": "Find where a program is installed.",
+              "cmd": "which python3",
+              "expect": "/usr/bin/python3 (or similar)"
+            },
+            {
+              "text": "Another way to identify a command.",
+              "cmd": "type ls",
+              "expect": "ls is aliased to ... OR ls is /usr/bin/ls"
+            },
+            {
+              "text": "Find files by name pattern in your practice area.",
+              "cmd": "find /tmp/opencode/lab -name '*.txt'",
+              "expect": "Lists your .txt files"
+            }
+          ],
+          "observe": "`find` searches for files. `which`/`type` tells you which program will run.",
+          "check": "Find all files under `/etc` whose name contains `ssh` (limit depth to 3). Command: `find /etc -maxdepth 3 -name '*ssh*'`",
+          "mistakes": [
+            "`find` can print 'Permission denied' for protected folders — that's normal. Add `2>/dev/null` to hide errors."
+          ],
+          "terms": [
+            "find",
+            "which",
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Module 3 — Reading Output and Finding Problems (Text-Fu)",
+      "chapter": "Text-Fu",
+      "siteLessons": [
+        "stdoutstandardoutredirect",
+        "pipeteeredirect",
+        "grepcommand",
+        "cutcommand",
+        "sortcommand",
+        "uniquniquecommand",
+        "headcommand",
+        "tailcommand"
+      ],
+      "goal": "Learn to filter command output and find useful lines in logs. This is daily work in application support.",
+      "exercises": [
+        {
+          "id": "m3e1",
+          "title": "Save command output to a file",
+          "why": "During incidents you often need to save evidence (what you saw) into a file for a ticket.",
+          "steps": [
+            {
+              "text": "Make a practice folder.",
+              "cmd": "mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab"
+            },
+            {
+              "text": "Save output to a file (overwrites the file).",
+              "cmd": "echo 'first line' > out.txt",
+              "note": "`>` sends output to a file instead of the screen."
+            },
+            {
+              "text": "Add another line (append).",
+              "cmd": "echo 'second line' >> out.txt",
+              "note": "`>>` adds to the end without erasing."
+            },
+            {
+              "text": "Check the file.",
+              "cmd": "cat out.txt",
+              "expect": "first line\nsecond line"
+            },
+            {
+              "text": "Capture an error message too.",
+              "cmd": "ls /nope 2> err.txt",
+              "expect": "(no output on screen, because error went to file)",
+              "note": "`2>` captures errors (stderr)."
+            },
+            {
+              "text": "See the error.",
+              "cmd": "cat err.txt",
+              "expect": "ls: cannot access '/nope': No such file or directory"
+            },
+            {
+              "text": "Check the exit code of the last command (0 = success, non-zero = problem).",
+              "cmd": "echo $?",
+              "expect": "2 (or another non-zero number)"
+            },
+            {
+              "text": "Now run a successful command and check exit code.",
+              "cmd": "ls /tmp >/dev/null && echo $?",
+              "expect": "0"
+            }
+          ],
+          "observe": "`>` overwrite, `>>` append, `2>` error output. Exit code `0` means success.",
+          "check": "Create a file with 3 lines using `echo` and `>>`, then show it with `cat`.",
+          "mistakes": [
+            "One `>` can erase a file's contents. Be careful.",
+            "`$?` only shows the exit code of the *most recent* command."
+          ],
+          "terms": [
+            "stdout",
+            "stderr",
+            "exit code",
+            "redirect"
+          ]
+        },
+        {
+          "id": "m3e2",
+          "title": "Pipes and grep: find the line you need",
+          "why": "Logs can be thousands of lines. You need to filter to the important ones.",
+          "steps": [
+            {
+              "text": "See how many users exist on the system.",
+              "cmd": "cat /etc/passwd | wc -l",
+              "expect": "A number"
+            },
+            {
+              "text": "Find the line for root.",
+              "cmd": "grep root /etc/passwd",
+              "expect": "root:x:0:0:..."
+            },
+            {
+              "text": "Understand the pipe `|`: it sends output of one command into the next.",
+              "cmd": "cat /etc/passwd | grep bash",
+              "expect": "Lines of users that use bash"
+            },
+            {
+              "text": "Case-insensitive search (ignores upper/lower case).",
+              "cmd": "grep -i 'error' /var/log/pacman.log 2>/dev/null | tail -10",
+              "expect": "Matching lines (or none)",
+              "note": "`-i` = ignore case. Very useful for logs."
+            },
+            {
+              "text": "Show line numbers.",
+              "cmd": "grep -n 'root' /etc/passwd",
+              "expect": "1:root:..."
+            },
+            {
+              "text": "Invert match (show lines that do NOT match).",
+              "cmd": "grep -v '^#' /etc/pacman.conf | head",
+              "expect": "Non-comment lines",
+              "note": "`^#` means 'lines starting with #'."
+            },
+            {
+              "text": "Search running processes.",
+              "cmd": "ps aux | grep bash | head",
+              "expect": "Processes containing bash"
+            }
+          ],
+          "observe": "A pipe `|` connects commands. `grep` finds matching lines. This combo is the #1 log-analysis tool.",
+          "check": "Count how many non-empty, non-comment lines are in `/etc/pacman.conf`: `grep -v '^#' /etc/pacman.conf | grep -v '^$' | wc -l`",
+          "mistakes": [
+            "`grep pattern file` is the same as `cat file | grep pattern` (the first is simpler).",
+            "If grep finds nothing, it returns exit code 1 — that doesn't always mean an error."
+          ],
+          "terms": [
+            "pipe",
+            "grep",
+            "filter"
+          ]
+        },
+        {
+          "id": "m3e3",
+          "title": "Sort and count (find the most common thing)",
+          "why": "In ops you often ask: which error happens most? which IP is noisy? which user has many processes?",
+          "steps": [
+            {
+              "text": "Show just usernames (first field) from /etc/passwd.",
+              "cmd": "cut -d: -f1 /etc/passwd | head",
+              "expect": "root, bin, ...",
+              "note": "`-d:` means delimiter is colon. `-f1` means field 1."
+            },
+            {
+              "text": "See which shells are used and how many users use each.",
+              "cmd": "cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr",
+              "expect": "Counts per shell, highest first"
+            },
+            {
+              "text": "Understand that pipeline:",
+              "cmd": "echo 'sort=order, uniq -c=count, sort -nr=biggest first'",
+              "expect": "The text you echoed",
+              "note": "This pattern is extremely common."
+            },
+            {
+              "text": "Count words/lines/chars.",
+              "cmd": "wc -l /etc/passwd",
+              "expect": "Number of lines"
+            },
+            {
+              "text": "Convert text to lowercase.",
+              "cmd": "echo 'ERROR Failed' | tr 'A-Z' 'a-z'",
+              "expect": "error failed"
+            }
+          ],
+          "observe": "The pattern `... | sort | uniq -c | sort -nr | head` gives you top counts. Memorize it.",
+          "check": "Which shell is used by the most accounts on this system?",
+          "mistakes": [
+            "`uniq` only groups adjacent duplicates, so sort before uniq.",
+            "Use `sort -n` for numeric sort, `-r` for reverse."
+          ],
+          "terms": [
+            "cut",
+            "sort",
+            "uniq",
+            "wc",
+            "tr"
+          ]
+        },
+        {
+          "id": "m3e4",
+          "title": "Watch a log live (tail -f)",
+          "why": "During a deploy or incident you want to watch logs as they happen.",
+          "steps": [
+            {
+              "text": "Create a fake app log.",
+              "cmd": "mkdir -p /tmp/opencode/lab && : > /tmp/opencode/lab/app.log",
+              "note": "`: > file` empties/creates a file."
+            },
+            {
+              "text": "In this terminal, watch the log live (it will wait).",
+              "cmd": "tail -f /tmp/opencode/lab/app.log",
+              "expect": "(cursor waits; no output yet)",
+              "note": "Leave this running."
+            },
+            {
+              "text": "Open a SECOND terminal. Add a log line.",
+              "cmd": "echo \"$(date -Is) INFO app started\" >> /tmp/opencode/lab/app.log"
+            },
+            {
+              "text": "Add a few more lines.",
+              "cmd": "for i in 1 2 3; do echo \"$(date -Is) INFO request=$i status=200\" >> /tmp/opencode/lab/app.log; sleep 1; done",
+              "expect": "Lines appear in terminal 1 in real time"
+            },
+            {
+              "text": "Add an error line.",
+              "cmd": "echo \"$(date -Is) ERROR request=99 status=500 msg=timeout\" >> /tmp/opencode/lab/app.log"
+            },
+            {
+              "text": "Go back to terminal 1 and stop the watcher with Ctrl+C.",
+              "expect": "tail stops, prompt returns"
+            },
+            {
+              "text": "Now filter only errors from the saved log.",
+              "cmd": "grep ERROR /tmp/opencode/lab/app.log",
+              "expect": "The ERROR line"
+            }
+          ],
+          "observe": "`tail -f` follows new lines in real time. `grep` filters what matters. For systemd services you'll use `journalctl -f` similarly.",
+          "check": "How would you watch only errors live? (hint: `tail -f file | grep ERROR`)",
+          "mistakes": [
+            "`tail -f` keeps running until you press Ctrl+C.",
+            "Make sure you append (`>>`) not overwrite (`>`) when adding log lines."
+          ],
+          "terms": [
+            "tail -f",
+            "follow logs",
+            "real-time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Module 4 — Permissions: Who Can Read/Write/Run",
+      "chapter": "Permissions",
+      "siteLessons": [
+        "filepermissions",
+        "modifyingpermissions",
+        "ownershippermissions",
+        "umask"
+      ],
+      "goal": "Understand Linux permissions so you can fix 'Permission denied' safely.",
+      "exercises": [
+        {
+          "id": "m4e1",
+          "title": "Read permission strings",
+          "why": "'Permission denied' is one of the most common issues in support.",
+          "steps": [
+            {
+              "text": "Look at permissions of a normal file.",
+              "cmd": "ls -l /etc/os-release",
+              "expect": "-rw-r--r-- 1 root root ... /etc/os-release",
+              "note": "Read it as: owner can read+write, group can read, others can read."
+            },
+            {
+              "text": "Look at a protected file.",
+              "cmd": "ls -l /etc/shadow",
+              "expect": "-rw------- (or similar), owner root",
+              "note": "Only root can read it — it contains password hashes."
+            },
+            {
+              "text": "Look at a directory's permissions.",
+              "cmd": "ls -ld /tmp",
+              "expect": "drwxrwxrwt ...",
+              "note": "`d` means directory. `t` at the end is the sticky bit (special rule)."
+            },
+            {
+              "text": "Learn the meaning:",
+              "cmd": "echo 'r=read w=write x=execute; 3 groups: owner/group/others'",
+              "note": "Example: rwx r-x r-- means owner=all, group=read+execute, others=read only."
+            },
+            {
+              "text": "Use stat for a clear view.",
+              "cmd": "stat /etc/os-release",
+              "expect": "Shows Access (permissions), Uid, Gid, etc."
+            }
+          ],
+          "observe": "Permissions control access. If a script won't run or a file can't be read, check permissions first.",
+          "check": "Who can read `/etc/shadow`? What does `x` mean on a directory (hint: 'enter/traverse')?",
+          "mistakes": [
+            "Directory `x` means you can enter it. Directory `r` means you can list names inside.",
+            "Don't change permissions on system files to 'fix' access."
+          ],
+          "terms": [
+            "permissions",
+            "owner",
+            "group",
+            "execute"
+          ]
+        },
+        {
+          "id": "m4e2",
+          "title": "Change permissions safely (practice folder only)",
+          "why": "You'll need to make scripts executable or protect files.",
+          "steps": [
+            {
+              "text": "Go to practice folder.",
+              "cmd": "mkdir -p /tmp/opencode/lab/perms && cd /tmp/opencode/lab/perms"
+            },
+            {
+              "text": "Create a file and view permissions.",
+              "cmd": "echo 'secret' > secret.txt && ls -l secret.txt",
+              "expect": "Shows default permissions"
+            },
+            {
+              "text": "Make it private (owner read/write only).",
+              "cmd": "chmod 600 secret.txt && ls -l secret.txt",
+              "expect": "-rw-------"
+            },
+            {
+              "text": "Make a tiny script.",
+              "cmd": "printf '#!/usr/bin/env bash\\necho hello from script\\n' > hello.sh"
+            },
+            {
+              "text": "Try to run it.",
+              "cmd": "./hello.sh",
+              "expect": "Permission denied",
+              "note": "The file is not executable yet."
+            },
+            {
+              "text": "Add execute permission and run again.",
+              "cmd": "chmod +x hello.sh && ./hello.sh",
+              "expect": "hello from script"
+            },
+            {
+              "text": "See numeric/letter modes:",
+              "cmd": "echo '600 = rw-------, 644 = rw-r--r--, 755 = rwxr-xr-x'"
+            }
+          ],
+          "observe": "`chmod` changes permissions. `+x` makes a file executable. Use numeric modes when you need exact control.",
+          "check": "Make a file readable by everyone but writable only by owner. (answer: `chmod 644 file`)",
+          "mistakes": [
+            "Practice chmod only in /tmp/opencode/lab.",
+            "`chmod 777` is almost always the wrong fix — it gives everyone full access."
+          ],
+          "terms": [
+            "chmod",
+            "executable",
+            "numeric mode"
+          ]
+        },
+        {
+          "id": "m4e3",
+          "title": "Fix a fake 'permission denied' problem",
+          "why": "Practice a realistic troubleshooting flow.",
+          "steps": [
+            {
+              "text": "Create a fake app config.",
+              "cmd": "mkdir -p /tmp/opencode/lab/app && echo 'port=8080' > /tmp/opencode/lab/app/config.ini"
+            },
+            {
+              "text": "Break permissions.",
+              "cmd": "chmod 000 /tmp/opencode/lab/app/config.ini"
+            },
+            {
+              "text": "Try to read it (this simulates the error).",
+              "cmd": "cat /tmp/opencode/lab/app/config.ini",
+              "expect": "Permission denied"
+            },
+            {
+              "text": "Diagnose: check permissions.",
+              "cmd": "ls -l /tmp/opencode/lab/app/config.ini",
+              "expect": "---------- (no permissions)"
+            },
+            {
+              "text": "Fix: give owner read/write, others read.",
+              "cmd": "chmod 644 /tmp/opencode/lab/app/config.ini"
+            },
+            {
+              "text": "Verify.",
+              "cmd": "cat /tmp/opencode/lab/app/config.ini",
+              "expect": "port=8080"
+            }
+          ],
+          "observe": "Troubleshooting pattern: see error -> check permissions with `ls -l` -> apply minimal fix -> verify.",
+          "check": "A user says 'my script won't run'. What 2 commands do you try first? (hint: `ls -l script.sh`, `chmod +x script.sh`)",
+          "mistakes": [
+            "Fix the minimum permission needed, not everything.",
+            "Also check the directory permissions if you can't reach the file."
+          ],
+          "terms": [
+            "troubleshooting",
+            "least privilege"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "Module 5 — Users, Groups & sudo",
+      "chapter": "User Management",
+      "siteLessons": [
+        "usersandgroups",
+        "rootuser",
+        "etcpasswdfile",
+        "etcgroupfile",
+        "usermanagementtools"
+      ],
+      "goal": "Understand who you are, what groups give access, and how sudo works.",
+      "exercises": [
+        {
+          "id": "m5e1",
+          "title": "Who am I and what access do I have?",
+          "why": "Access issues are common: 'I can't run this' / 'I can't read that folder'.",
+          "steps": [
+            {
+              "text": "Show your username.",
+              "cmd": "whoami",
+              "expect": "ptalwar"
+            },
+            {
+              "text": "Show your user id, group id, and groups.",
+              "cmd": "id",
+              "expect": "uid=..., gid=..., groups=... wheel ...",
+              "note": "Groups give permissions. On Arch, `wheel` usually means sudo access."
+            },
+            {
+              "text": "List your groups nicely.",
+              "cmd": "groups",
+              "expect": "A space-separated list"
+            },
+            {
+              "text": "See your account record.",
+              "cmd": "getent passwd $USER",
+              "expect": "ptalwar:x:1000:...:/home/ptalwar:/bin/bash",
+              "note": "Fields: name:password-placeholder:uid:gid:comment:home:shell"
+            },
+            {
+              "text": "See what sudo allows (may ask for password).",
+              "cmd": "sudo -l",
+              "expect": "A list of allowed commands or (ALL : ALL) ALL"
+            }
+          ],
+          "observe": "Your identity (user + groups) controls what you can do. Always check `id` when debugging access.",
+          "check": "Which group gives you admin/sudo power on this machine?",
+          "mistakes": [
+            "`$USER` is a variable that means your username.",
+            "If sudo asks for a password, that's normal; it's your own password."
+          ],
+          "terms": [
+            "user",
+            "group",
+            "uid",
+            "sudo",
+            "wheel"
+          ]
+        },
+        {
+          "id": "m5e2",
+          "title": "Where user/group info is stored",
+          "why": "Knowing these files helps you understand system accounts.",
+          "steps": [
+            {
+              "text": "Look at the password/user database (safe to read).",
+              "cmd": "head -n 5 /etc/passwd",
+              "expect": "5 account lines"
+            },
+            {
+              "text": "Look at group definitions.",
+              "cmd": "head -n 10 /etc/group",
+              "expect": "group names with member lists"
+            },
+            {
+              "text": "Find the wheel/sudo group members.",
+              "cmd": "getent group wheel 2>/dev/null || getent group sudo 2>/dev/null",
+              "expect": "Shows who is in admin group"
+            },
+            {
+              "text": "See root's account.",
+              "cmd": "getent passwd root",
+              "expect": "root:x:0:0:...:/root:/bin/bash"
+            }
+          ],
+          "observe": "`/etc/passwd` lists users. `/etc/group` lists groups. `/etc/shadow` stores password hashes (root only) — don't expose it.",
+          "check": "What shell does root use on this machine?",
+          "mistakes": [
+            "Never edit these files by hand unless you really know what you're doing. Use user management commands instead."
+          ],
+          "terms": [
+            "/etc/passwd",
+            "/etc/group"
+          ]
+        },
+        {
+          "id": "m5e3",
+          "title": "Using sudo safely",
+          "why": "sudo gives temporary admin power. Use it carefully.",
+          "steps": [
+            {
+              "text": "Run a command as root using sudo.",
+              "cmd": "sudo whoami",
+              "expect": "root (after password if asked)"
+            },
+            {
+              "text": "See the difference without sudo.",
+              "cmd": "whoami",
+              "expect": "ptalwar"
+            },
+            {
+              "text": "Try to list root's home without sudo (should fail).",
+              "cmd": "ls /root",
+              "expect": "Permission denied"
+            },
+            {
+              "text": "Now with sudo.",
+              "cmd": "sudo ls /root",
+              "expect": "Contents or empty (but no permission error)"
+            },
+            {
+              "text": "Drop cached sudo credentials (good habit after admin work).",
+              "cmd": "sudo -k"
+            }
+          ],
+          "observe": "Use `sudo` only for the specific command that needs it. Don't stay as root all day.",
+          "check": "Why is `sudo <one command>` safer than working as root all the time?",
+          "mistakes": [
+            "Read the command before pressing Enter on a sudo command.",
+            "`sudo -k` makes sudo ask for password again next time."
+          ],
+          "terms": [
+            "sudo",
+            "root",
+            "least privilege"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "title": "Module 6 — Processes: What's Running",
+      "chapter": "Processes",
+      "siteLessons": [
+        "monitorprocessespscommand",
+        "processsignals",
+        "killingprocesses",
+        "jobcontrol"
+      ],
+      "goal": "Find running programs, understand PIDs, and stop stuck processes safely.",
+      "exercises": [
+        {
+          "id": "m6e1",
+          "title": "See what's running",
+          "why": "When an app is 'down' or 'slow', first check if its process exists.",
+          "steps": [
+            {
+              "text": "See a snapshot of processes.",
+              "cmd": "ps aux | head -15",
+              "expect": "Columns like USER PID %CPU %MEM ... COMMAND"
+            },
+            {
+              "text": "Find your own shell process.",
+              "cmd": "echo $$ && ps -p $$ -o pid,ppid,user,cmd",
+              "expect": "Shows your shell PID and its parent PID"
+            },
+            {
+              "text": "Live process view (press q to quit).",
+              "cmd": "top",
+              "expect": "A live updating table. Press `q` to exit."
+            },
+            {
+              "text": "Find processes by name.",
+              "cmd": "pgrep -a bash | head",
+              "expect": "PIDs and commands containing 'bash'"
+            }
+          ],
+          "observe": "Every running program is a process with a PID (process ID). `ps` is a snapshot, `top` is live.",
+          "check": "What is the PID of your current shell? (the answer came from `echo $$`)",
+          "mistakes": [
+            "In top, press `q` to quit.",
+            "If a system is very busy, top helps you see what's using CPU/memory."
+          ],
+          "terms": [
+            "process",
+            "PID",
+            "PPID",
+            "top",
+            "ps"
+          ]
+        },
+        {
+          "id": "m6e2",
+          "title": "Start/stop a process safely",
+          "why": "Sometimes you need to stop a stuck program.",
+          "steps": [
+            {
+              "text": "Start a harmless background process (sleep for 300 seconds).",
+              "cmd": "sleep 300 &",
+              "expect": "Shows [1] and a PID"
+            },
+            {
+              "text": "Capture its PID.",
+              "cmd": "PID=$!; echo $PID",
+              "expect": "A number (the process ID)"
+            },
+            {
+              "text": "Confirm it's running.",
+              "cmd": "ps -p $PID -o pid,stat,cmd",
+              "expect": "Shows sleep process, STAT S or similar"
+            },
+            {
+              "text": "Ask it to stop politely (SIGTERM).",
+              "cmd": "kill $PID",
+              "note": "Default kill signal is SIGTERM (15) = polite request to stop."
+            },
+            {
+              "text": "Check if it's gone.",
+              "cmd": "ps -p $PID || echo 'process stopped'",
+              "expect": "process stopped"
+            },
+            {
+              "text": "Now practice force-kill (only when needed). Start another.",
+              "cmd": "sleep 300 & PID=$!; echo $PID"
+            },
+            {
+              "text": "Force kill (SIGKILL = immediate).",
+              "cmd": "kill -9 $PID",
+              "note": "`-9` is SIGKILL. Use as last resort."
+            },
+            {
+              "text": "Confirm gone.",
+              "cmd": "ps -p $PID || echo 'gone'",
+              "expect": "gone"
+            }
+          ],
+          "observe": "Always try normal `kill` (SIGTERM) first. Use `kill -9` (SIGKILL) only if it won't stop.",
+          "check": "Why prefer SIGTERM over SIGKILL? (hint: SIGTERM lets the program clean up)",
+          "mistakes": [
+            "Killing the wrong PID can stop something important. Always confirm the PID.",
+            "`kill` by itself does NOT mean 'force'. It means 'send a signal'."
+          ],
+          "terms": [
+            "signal",
+            "SIGTERM",
+            "SIGKILL",
+            "kill"
+          ]
+        },
+        {
+          "id": "m6e3",
+          "title": "Background and foreground jobs",
+          "why": "If you start a long command in the wrong terminal mode, you can move it to background.",
+          "steps": [
+            {
+              "text": "Start a sleep in foreground.",
+              "cmd": "sleep 60",
+              "expect": "(terminal waits)"
+            },
+            {
+              "text": "Suspend it with Ctrl+Z (press keys).",
+              "expect": "Shows [1]+ Stopped sleep 60"
+            },
+            {
+              "text": "See jobs.",
+              "cmd": "jobs",
+              "expect": "Shows stopped job"
+            },
+            {
+              "text": "Resume it in background.",
+              "cmd": "bg %1",
+              "expect": "Runs in background"
+            },
+            {
+              "text": "See jobs again.",
+              "cmd": "jobs",
+              "expect": "Shows running job"
+            },
+            {
+              "text": "Bring it to foreground.",
+              "cmd": "fg %1",
+              "expect": "Terminal attached again"
+            },
+            {
+              "text": "Stop it with Ctrl+C.",
+              "expect": "Prompt returns"
+            }
+          ],
+          "observe": "Ctrl+Z pauses, `bg` resumes in background, `fg` brings back, Ctrl+C stops.",
+          "check": "You accidentally ran a long command in foreground. What keys/commands move it to background? (Ctrl+Z, then `bg`)",
+          "mistakes": [
+            "A 'stopped' job is paused, not finished."
+          ],
+          "terms": [
+            "job control",
+            "foreground",
+            "background",
+            "Ctrl+Z"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "title": "Module 7 — Services and Logs (systemd)",
+      "chapter": "Init / Packages",
+      "siteLessons": [
+        "systemdoverview",
+        "systemdgoals",
+        "packagemanagementsystems"
+      ],
+      "goal": "Check whether a service is running and read its logs. This is core application support.",
+      "exercises": [
+        {
+          "id": "m7e1",
+          "title": "Check a service status",
+          "why": "First question in many tickets: 'is the service running?'",
+          "steps": [
+            {
+              "text": "Check the NetworkManager service status.",
+              "cmd": "systemctl status NetworkManager --no-pager | head -20",
+              "expect": "Shows active (running) or other state"
+            },
+            {
+              "text": "Ask a simple yes/no style question: is it active?",
+              "cmd": "systemctl is-active NetworkManager",
+              "expect": "active"
+            },
+            {
+              "text": "Is it enabled to start at boot?",
+              "cmd": "systemctl is-enabled NetworkManager",
+              "expect": "enabled (or similar)"
+            },
+            {
+              "text": "List running services (first 15).",
+              "cmd": "systemctl list-units --type=service --state=running --no-pager | head -15",
+              "expect": "A list of running services"
+            },
+            {
+              "text": "See failed services.",
+              "cmd": "systemctl --failed --no-pager",
+              "expect": "Hopefully none; if any, they need attention"
+            }
+          ],
+          "observe": "`active` = running now. `enabled` = starts on boot. A service can be active but not enabled (and vice versa).",
+          "check": "Pick one service and answer: is it active? enabled?",
+          "mistakes": [
+            "Don't restart random services on a real system just to practice. Use status/list first.",
+            "`--no-pager` keeps output in the terminal (easier for beginners)."
+          ],
+          "terms": [
+            "service",
+            "systemd",
+            "systemctl",
+            "active",
+            "enabled"
+          ]
+        },
+        {
+          "id": "m7e2",
+          "title": "Read logs with journalctl",
+          "why": "When a service fails, logs usually tell you why.",
+          "steps": [
+            {
+              "text": "See recent system logs for current boot.",
+              "cmd": "journalctl -b --no-pager | tail -20",
+              "expect": "Recent log lines"
+            },
+            {
+              "text": "See logs for one service.",
+              "cmd": "journalctl -u NetworkManager -n 20 --no-pager",
+              "expect": "Last 20 NetworkManager log lines"
+            },
+            {
+              "text": "See only errors from this boot.",
+              "cmd": "journalctl -p err -b --no-pager | tail -20",
+              "expect": "Error lines (or none)"
+            },
+            {
+              "text": "See logs from the last hour.",
+              "cmd": "journalctl --since '1 hour ago' --no-pager | tail -20",
+              "expect": "Recent lines"
+            },
+            {
+              "text": "Follow logs live (Ctrl+C to stop).",
+              "cmd": "journalctl -f",
+              "expect": "Live stream",
+              "note": "Press Ctrl+C after a few seconds."
+            }
+          ],
+          "observe": "`journalctl` reads systemd logs. Most useful options: `-u` service, `-n` number of lines, `-b` this boot, `-p err` errors, `-f` follow.",
+          "check": "How do you show the last 50 lines for a service named `myapp`? (answer: `journalctl -u myapp -n 50 --no-pager`)",
+          "mistakes": [
+            "Logs can be long — always limit with `-n`, `--since`, or `tail`.",
+            "Time on the machine matters when filtering logs."
+          ],
+          "terms": [
+            "journalctl",
+            "logs",
+            "boot",
+            "priority"
+          ]
+        },
+        {
+          "id": "m7e3",
+          "title": "Packages (what is installed)",
+          "why": "Sometimes the issue is a missing or wrong package version.",
+          "steps": [
+            {
+              "text": "Check which package manager this system uses.",
+              "cmd": "which pacman || which apt || which dnf",
+              "expect": "/usr/bin/pacman on this machine"
+            },
+            {
+              "text": "See info about an installed package (bash).",
+              "cmd": "pacman -Qi bash | head -15",
+              "expect": "Name, version, install reason, etc."
+            },
+            {
+              "text": "Find which package owns a command.",
+              "cmd": "pacman -Qo /usr/bin/ls",
+              "expect": "... is owned by coreutils ..."
+            },
+            {
+              "text": "Search for a package (example).",
+              "cmd": "pacman -Ss ripgrep | head -5",
+              "expect": "Package results"
+            }
+          ],
+          "observe": "On Omarchy/Arch use `pacman`. On Ubuntu/Debian use `apt`, on Fedora use `dnf`. The idea is the same: query/install/update packages.",
+          "check": "Which package owns `/usr/bin/grep` on this machine?",
+          "mistakes": [
+            "Don't run system upgrades during a learning exercise unless you intend to.",
+            "Read package commands carefully before using sudo."
+          ],
+          "terms": [
+            "package manager",
+            "pacman",
+            "install",
+            "query"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "title": "Module 8 — Disk and Filesystem Basics",
+      "chapter": "The Filesystem / Devices",
+      "siteLessons": [
+        "filesystemhierarchy",
+        "diskusage",
+        "mountingandunmountingfilesystems",
+        "etcfstabfilesystemtable",
+        "inodes",
+        "symlinks"
+      ],
+      "goal": "Handle 'disk full' and know where files live.",
+      "exercises": [
+        {
+          "id": "m8e1",
+          "title": "Check disk space (the 'disk full' check)",
+          "why": "Disk full can break apps, databases, and logins.",
+          "steps": [
+            {
+              "text": "Show disk usage for mounted filesystems.",
+              "cmd": "df -h",
+              "expect": "Size, Used, Avail, Use%, Mounted on",
+              "note": "`-h` means human-readable (GB/MB)."
+            },
+            {
+              "text": "Check inode usage too.",
+              "cmd": "df -i | head",
+              "expect": "Inode counts and IUse%"
+            },
+            {
+              "text": "See block devices/disks.",
+              "cmd": "lsblk",
+              "expect": "Disk/partition tree"
+            },
+            {
+              "text": "Find biggest folders under /var (common log/data area).",
+              "cmd": "sudo du -sh /var/* 2>/dev/null | sort -h | tail -10",
+              "expect": "Largest folders at bottom"
+            }
+          ],
+          "observe": "If Use% is near 100%, disk is full. Also check inodes (`df -i`) — many tiny files can fill inodes.",
+          "check": "Which mounted filesystem has the highest Use%?",
+          "mistakes": [
+            "Don't delete files blindly to free space. Find what's big first.",
+            "`du` can take time on large folders."
+          ],
+          "terms": [
+            "disk",
+            "df",
+            "du",
+            "inode",
+            "filesystem"
+          ]
+        },
+        {
+          "id": "m8e2",
+          "title": "Know important Linux folders",
+          "why": "Knowing where things live saves time during support.",
+          "steps": [
+            {
+              "text": "List the top-level folders.",
+              "cmd": "ls /",
+              "expect": "bin etc home var usr tmp opt ..."
+            },
+            {
+              "text": "Remember this map:",
+              "cmd": "echo 'etc=config, var/log=logs, home=user files, tmp=temp, usr/bin=programs'"
+            },
+            {
+              "text": "Look inside /var/log.",
+              "cmd": "ls /var/log | head",
+              "expect": "Log files/folders"
+            },
+            {
+              "text": "Look inside /etc.",
+              "cmd": "ls /etc | head",
+              "expect": "Config files"
+            }
+          ],
+          "observe": "Configs usually in `/etc`. Logs in `/var/log`. App data often in `/var/lib` or `/opt`. User files in `/home`.",
+          "check": "Where would you look for SSH config? (answer: `/etc/ssh/`) Where for logs? (`/var/log`)",
+          "mistakes": [
+            "Not every app logs to /var/log as a plain file; some use journalctl only."
+          ],
+          "terms": [
+            "FHS",
+            "/etc",
+            "/var/log",
+            "/home",
+            "/tmp"
+          ]
+        },
+        {
+          "id": "m8e3",
+          "title": "Symlinks (shortcuts/pointers)",
+          "why": "Symlinks are used a lot (configs, current releases, service files). A broken symlink can break apps.",
+          "steps": [
+            {
+              "text": "Go to practice area.",
+              "cmd": "mkdir -p /tmp/opencode/lab/links && cd /tmp/opencode/lab/links"
+            },
+            {
+              "text": "Create a real file.",
+              "cmd": "echo 'version 1' > real.txt"
+            },
+            {
+              "text": "Create a symlink pointing to it.",
+              "cmd": "ln -s real.txt current.txt"
+            },
+            {
+              "text": "List with details.",
+              "cmd": "ls -l",
+              "expect": "current.txt -> real.txt"
+            },
+            {
+              "text": "Read through the symlink.",
+              "cmd": "cat current.txt",
+              "expect": "version 1"
+            },
+            {
+              "text": "Break the link by removing the real file.",
+              "cmd": "rm real.txt && ls -l current.txt",
+              "expect": "current.txt points to missing target (often shown in red)"
+            },
+            {
+              "text": "Read broken link (fails).",
+              "cmd": "cat current.txt",
+              "expect": "No such file or directory"
+            }
+          ],
+          "observe": "A symlink points to a path. If the target is gone, the symlink is broken.",
+          "check": "How can you find broken symlinks? (hint: `find /path -xtype l`)",
+          "mistakes": [
+            "Deleting a symlink usually does not delete the target (but be careful)."
+          ],
+          "terms": [
+            "symlink",
+            "target",
+            "broken link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "title": "Module 9 — Networking Basics for Support",
+      "chapter": "Network Basics / Network Config",
+      "siteLessons": [
+        "networkbasics",
+        "networkaddressing",
+        "dhcpoverview",
+        "dnsprocess",
+        "networkinterfaces"
+      ],
+      "goal": "Diagnose basic connectivity problems: no IP, bad DNS, port not listening, HTTP error.",
+      "exercises": [
+        {
+          "id": "m9e1",
+          "title": "Check your IP and network info",
+          "why": "First step for network issues: does this machine have an IP and route?",
+          "steps": [
+            {
+              "text": "Show network interfaces and IPs.",
+              "cmd": "ip -br addr",
+              "expect": "Interfaces with UP/DOWN and IP addresses",
+              "note": "`-br` = brief, easier to read."
+            },
+            {
+              "text": "Show the routing table.",
+              "cmd": "ip route",
+              "expect": "Shows default route via ... (gateway)"
+            },
+            {
+              "text": "Show DNS config.",
+              "cmd": "cat /etc/resolv.conf",
+              "expect": "nameserver lines"
+            }
+          ],
+          "observe": "You need an IP, a default route (gateway), and DNS to reach internet hosts by name.",
+          "check": "What is your default gateway? (look for the `default via ...` line)",
+          "mistakes": [
+            "If there's no default route, traffic can't leave the local network."
+          ],
+          "terms": [
+            "IP address",
+            "gateway",
+            "DNS",
+            "interface"
+          ]
+        },
+        {
+          "id": "m9e2",
+          "title": "Is it DNS or the network?",
+          "why": "A classic issue: 'website not working' — is name resolution broken or is network down?",
+          "steps": [
+            {
+              "text": "Test internet by IP (no DNS needed).",
+              "cmd": "ping -c 3 1.1.1.1",
+              "expect": "3 replies, 0% packet loss (if internet works)"
+            },
+            {
+              "text": "Test by name (needs DNS).",
+              "cmd": "ping -c 3 google.com",
+              "expect": "Replies if DNS works"
+            },
+            {
+              "text": "Resolve a name with getent.",
+              "cmd": "getent hosts example.com",
+              "expect": "Shows an IP address"
+            },
+            {
+              "text": "Try curl to a website.",
+              "cmd": "curl -I -s https://example.com | head -5",
+              "expect": "HTTP/2 200 or similar"
+            }
+          ],
+          "observe": "If IP ping works but name ping fails, suspect DNS. If both fail, suspect network/firewall/gateway.",
+          "check": "Explain in one sentence the difference between DNS problem and network problem.",
+          "mistakes": [
+            "Some networks block ping (ICMP). curl may still work."
+          ],
+          "terms": [
+            "ping",
+            "DNS",
+            "curl",
+            "ICMP"
+          ]
+        },
+        {
+          "id": "m9e3",
+          "title": "Check ports and listening services",
+          "why": "If an app is 'up' but users can't connect, maybe it's not listening on the right port.",
+          "steps": [
+            {
+              "text": "Show listening TCP/UDP ports.",
+              "cmd": "ss -tulpen | head -20",
+              "expect": "LISTEN lines with ports and processes",
+              "note": "ss is the modern replacement for netstat."
+            },
+            {
+              "text": "Check if something is listening on port 22 (SSH).",
+              "cmd": "ss -tlnp | grep ':22' || echo 'nothing on 22'",
+              "expect": "A line or 'nothing on 22'"
+            },
+            {
+              "text": "Test a local port that is NOT used (expect connection refused).",
+              "cmd": "curl -v --max-time 2 http://127.0.0.1:9999 2>&1 | tail -5",
+              "expect": "Connection refused"
+            }
+          ],
+          "observe": "'Connection refused' usually means nothing is listening on that port. 'Timeout' can mean firewall/network/path issue.",
+          "check": "What command shows which process is listening on which port? (answer: `ss -tulpen`)",
+          "mistakes": [
+            "You may need sudo to see process names for some ports.",
+            "`127.0.0.1` means 'this same machine' (localhost)."
+          ],
+          "terms": [
+            "port",
+            "listen",
+            "ss",
+            "localhost",
+            "connection refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Module 10 — Troubleshooting Like Support",
+      "chapter": "Troubleshooting / Logging / Process Utilization",
+      "siteLessons": [
+        "systemlogging",
+        "generallogging",
+        "ping",
+        "traceroute",
+        "netstat"
+      ],
+      "goal": "Use a simple checklist to diagnose common problems.",
+      "exercises": [
+        {
+          "id": "m10e1",
+          "title": "The 60-second health check",
+          "why": "When someone says 'server is broken', do a quick baseline first.",
+          "steps": [
+            {
+              "text": "When and how long has system been up?",
+              "cmd": "uptime",
+              "expect": "Time, users, load average"
+            },
+            {
+              "text": "Memory check.",
+              "cmd": "free -h",
+              "expect": "total/used/free/available memory"
+            },
+            {
+              "text": "Disk check.",
+              "cmd": "df -h",
+              "expect": "Filesystem usage"
+            },
+            {
+              "text": "Failed services.",
+              "cmd": "systemctl --failed --no-pager",
+              "expect": "Failed units list or none"
+            },
+            {
+              "text": "Recent errors.",
+              "cmd": "journalctl -p err -b --no-pager | tail -15",
+              "expect": "Recent errors or none"
+            }
+          ],
+          "observe": "This gives you a fast picture: load, memory, disk, failed services, errors.",
+          "check": "Which of these would you check first for 'website is slow'? (trick: check all, but load/cpu/memory + service status are quick wins)",
+          "mistakes": [
+            "Save this output into a ticket/note when possible."
+          ],
+          "terms": [
+            "triage",
+            "uptime",
+            "load",
+            "free",
+            "df"
+          ]
+        },
+        {
+          "id": "m10e2",
+          "title": "Find top CPU/memory processes",
+          "why": "For 'slow server' or 'app crashing' reports.",
+          "steps": [
+            {
+              "text": "Show top CPU processes.",
+              "cmd": "ps aux --sort=-%cpu | head -10",
+              "expect": "Highest CPU at top"
+            },
+            {
+              "text": "Show top memory processes.",
+              "cmd": "ps aux --sort=-%mem | head -10",
+              "expect": "Highest MEM at top"
+            },
+            {
+              "text": "Check load vs CPU cores.",
+              "cmd": "echo cores=$(nproc) && uptime",
+              "expect": "Compare load average to core count"
+            }
+          ],
+          "observe": "If load is much higher than cores for long periods, CPU is overloaded. Check which process is responsible.",
+          "check": "What's the top memory process on your system right now?",
+          "mistakes": [
+            "High memory use is not always bad; look for unexpected growth.",
+            "One busy core on a multi-core system may not show as huge total load."
+          ],
+          "terms": [
+            "CPU",
+            "memory",
+            "load average"
+          ]
+        },
+        {
+          "id": "m10e3",
+          "title": "A simple incident workflow",
+          "why": "Use a repeatable method instead of guessing.",
+          "steps": [
+            {
+              "text": "Practice the method mentally with this scenario: 'Users say app returns 500 error'.",
+              "cmd": "echo '1) Confirm 2) Check service 3) Check logs 4) Check resources 5) Fix 6) Verify'"
+            },
+            {
+              "text": "Step 1 - confirm the symptom (example local web check).",
+              "cmd": "curl -I -s https://example.com | head -2",
+              "expect": "Shows HTTP response"
+            },
+            {
+              "text": "Step 2 - check a service.",
+              "cmd": "systemctl is-active NetworkManager",
+              "expect": "active"
+            },
+            {
+              "text": "Step 3 - check logs around now.",
+              "cmd": "journalctl --since '10 minutes ago' --no-pager | tail -10",
+              "expect": "Recent logs"
+            },
+            {
+              "text": "Step 4 - quick health.",
+              "cmd": "uptime && free -h | head -2 && df -h | head -5",
+              "expect": "Health snapshot"
+            },
+            {
+              "text": "Write a tiny incident note.",
+              "cmd": "cat > /tmp/opencode/lab/incident-note.txt << 'TXT'\nSymptom: example app returned error\nChecks: service status, logs, health\nCause: (fill in)\nFix: (fill in)\nVerification: (fill in)\nTXT\ncat /tmp/opencode/lab/incident-note.txt",
+              "expect": "Your note prints back"
+            }
+          ],
+          "observe": "Good support engineers communicate clearly: symptom, impact, checks, cause, fix, verification.",
+          "check": "Fill in the incident note template for a made-up issue.",
+          "mistakes": [
+            "Don't guess. Collect evidence.",
+            "Always verify after a fix."
+          ],
+          "terms": [
+            "incident",
+            "runbook",
+            "symptom",
+            "root cause"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Module 11 — Real App Support Scenarios",
+      "chapter": "Mixed (ops scenarios)",
+      "siteLessons": [
+        "cronjobs",
+        "networksharing",
+        "rsync"
+      ],
+      "goal": "Practice common real-world tasks.",
+      "exercises": [
+        {
+          "id": "m11e1",
+          "title": "Scenario: Port already in use",
+          "why": "A common deploy/startup failure.",
+          "steps": [
+            {
+              "text": "Start a tiny test web server on port 8765 in background.",
+              "cmd": "python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/opencode/lab/http.log 2>&1 & echo PID=$!",
+              "expect": "Shows a PID"
+            },
+            {
+              "text": "Confirm it's working.",
+              "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8765",
+              "expect": "200"
+            },
+            {
+              "text": "Try to start another one on same port (this should fail).",
+              "cmd": "python3 -m http.server 8765 --bind 127.0.0.1 2>&1 | tail -2",
+              "expect": "Address already in use"
+            },
+            {
+              "text": "Find who is using the port.",
+              "cmd": "ss -tlnp | grep 8765",
+              "expect": "Shows python process and PID"
+            },
+            {
+              "text": "Stop it.",
+              "cmd": "kill $(ss -tlnp | grep 8765 | sed -n 's/.*pid=\\([0-9]*\\).*/\\1/p' | head -1) 2>/dev/null; echo stopped",
+              "expect": "stopped"
+            }
+          ],
+          "observe": "Diagnosis: check the port with `ss -tlnp`. Fix: stop the old/conflicting process or use correct port.",
+          "check": "What does 'Address already in use' mean?",
+          "mistakes": [
+            "Make sure you stop the test server after the exercise."
+          ],
+          "terms": [
+            "port conflict",
+            "ss",
+            "http.server"
+          ]
+        },
+        {
+          "id": "m11e2",
+          "title": "Scenario: Find which service uses a port",
+          "why": "Useful when a service won't start.",
+          "steps": [
+            {
+              "text": "List listening ports with process names.",
+              "cmd": "sudo ss -tulpen | head -20",
+              "expect": "Ports with users/processes"
+            },
+            {
+              "text": "Pick one port and query it.",
+              "cmd": "sudo ss -tulpen | grep ':53' | head -5 || echo 'no port 53 listener found (that is ok)'",
+              "expect": "A match or message"
+            },
+            {
+              "text": "Explain to yourself:",
+              "cmd": "echo 'If my app needs port X but another process owns it, I must stop/reconfigure one of them.'"
+            }
+          ],
+          "observe": "`ss -tulpen` is your go-to command for port ownership.",
+          "check": "What command would you use for 'which process is using port 8080'?",
+          "mistakes": [
+            "Port 53 is DNS; it may or may not be present depending on setup."
+          ],
+          "terms": [
+            "port",
+            "process",
+            "ss"
+          ]
+        },
+        {
+          "id": "m11e3",
+          "title": "Scenario: simple backup/copy with rsync",
+          "why": "Safe file copy is common in ops.",
+          "steps": [
+            {
+              "text": "Create source files.",
+              "cmd": "mkdir -p /tmp/opencode/lab/src /tmp/opencode/lab/dst && echo one > /tmp/opencode/lab/src/a.txt && echo two > /tmp/opencode/lab/src/b.txt"
+            },
+            {
+              "text": "Do a dry run (shows what would happen, changes nothing).",
+              "cmd": "rsync -avhn /tmp/opencode/lab/src/ /tmp/opencode/lab/dst/",
+              "expect": "Lists files that would be copied"
+            },
+            {
+              "text": "Do the real copy.",
+              "cmd": "rsync -avh /tmp/opencode/lab/src/ /tmp/opencode/lab/dst/",
+              "expect": "Files copied"
+            },
+            {
+              "text": "Verify.",
+              "cmd": "ls /tmp/opencode/lab/dst",
+              "expect": "a.txt b.txt"
+            }
+          ],
+          "observe": "`rsync` is great for copying/syncing. `-n` means dry-run (practice mode). Always dry-run first when it matters.",
+          "check": "What does the `-n` flag do in rsync?",
+          "mistakes": [
+            "Trailing slash on source (`src/`) matters: it means 'contents of src'."
+          ],
+          "terms": [
+            "rsync",
+            "backup",
+            "dry-run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Module 12 — Capstone: Prove You're Ready",
+      "chapter": "All",
+      "siteLessons": [],
+      "goal": "Do a small set of real tasks without hand-holding.",
+      "exercises": [
+        {
+          "id": "m12e1",
+          "title": "Capstone checklist",
+          "why": "This is a mini practical test. Try each task yourself first.",
+          "steps": [
+            {
+              "text": "1) Identity: show username, hostname, OS name, kernel version.",
+              "cmd": "whoami && hostname && grep PRETTY_NAME /etc/os-release && uname -r"
+            },
+            {
+              "text": "2) Health: show uptime, memory, disk usage.",
+              "cmd": "uptime && echo '---' && free -h && echo '---' && df -h /"
+            },
+            {
+              "text": "3) Processes: show top 5 memory-using processes.",
+              "cmd": "ps aux --sort=-%mem | head -6"
+            },
+            {
+              "text": "4) Network: show your IP and default route.",
+              "cmd": "ip -br addr && echo '---' && ip route | head -5"
+            },
+            {
+              "text": "5) Ports: show listening TCP ports.",
+              "cmd": "ss -tlnp | head -10"
+            },
+            {
+              "text": "6) Logs: count errors in current boot and show last 5.",
+              "cmd": "journalctl -p err -b --no-pager | tee /tmp/opencode/lab/err.log | wc -l && echo '---' && tail -5 /tmp/opencode/lab/err.log"
+            },
+            {
+              "text": "7) Files: create /tmp/opencode/lab/capstone/secret.txt containing 'hello' and make it owner-only.",
+              "cmd": "mkdir -p /tmp/opencode/lab/capstone && echo hello > /tmp/opencode/lab/capstone/secret.txt && chmod 600 /tmp/opencode/lab/capstone/secret.txt && ls -l /tmp/opencode/lab/capstone/secret.txt"
+            },
+            {
+              "text": "8) Service: check if NetworkManager is active and enabled.",
+              "cmd": "systemctl is-active NetworkManager && systemctl is-enabled NetworkManager"
+            }
+          ],
+          "observe": "If you can do these, you have a solid beginner foundation for Linux application support.",
+          "check": "Which 2 areas felt hardest? Go back to those modules and repeat them.",
+          "mistakes": [
+            "If a command differs on another distro, the concept is the same — look up the equivalent."
+          ],
+          "terms": [
+            "capstone"
+          ]
+        }
+      ]
+    }
+  ]
+}

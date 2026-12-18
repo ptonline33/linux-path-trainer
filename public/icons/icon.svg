@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2f7d57"/>
+      <stop offset="100%" stop-color="#163b2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#g)"/>
+  <rect x="88" y="132" width="336" height="228" rx="18" fill="#0f1a15" stroke="#9fe3bf" stroke-width="10"/>
+  <rect x="88" y="132" width="336" height="46" rx="18" fill="#1e3a2d"/>
+  <circle cx="122" cy="155" r="9" fill="#ff7b72"/>
+  <circle cx="150" cy="155" r="9" fill="#f2cc60"/>
+  <circle cx="178" cy="155" r="9" fill="#7ee787"/>
+  <text x="124" y="255" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="64" fill="#9fe3bf">&gt;_</text>
+  <path d="M320 240 l46 26 -46 26 z" fill="#9fe3bf"/>
+  <path d="M270 320h120" stroke="#9fe3bf" stroke-width="10" stroke-linecap="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="44" font-weight="700" fill="#eafff4">LINUX</text>
+</svg>

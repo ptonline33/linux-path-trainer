@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Beginner-friendly Linux exercises for terminal skills and Application Support (Operations). Follow along with linux-path.com." />
+  <title>Linux Path Trainer</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; --bg2:#111936; --surface:#151d3a; --surface2:#1a2447; --surface3:#202b52;
+      --ink:#eef2ff; --muted:#aab4d6; --soft:#7f8ab3;
+      --accent:#7c5cff; --accent2:#2dd4bf; --accent3:#ff7ab6; --warm:#ffcf5c;
+      --border:#2a3563; --good:#34d399; --goodbg:#132a24;
+      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.25);
+      --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans:'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--sans);background:radial-gradient(1200px 600px at 10% -10%, #2a1f5e 0%, transparent 60%), radial-gradient(900px 500px at 90% 0%, #133b45 0%, transparent 55%), var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+    a{color:#b8a7ff}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+    /* hero */
+    .hero{padding:42px 0 28px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:end}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(124,92,255,.18);color:#cdbfff;border:1px solid rgba(124,92,255,.35);padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+    h1{margin:0;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+    h1 .grad{background:linear-gradient(135deg,#c4b5fd 0%,#5eead4 45%,#fda4af 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p.lead{margin:14px 0 0;max-width:760px;color:var(--muted);font-size:1.05rem}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:.18s transform,.18s border-color,.18s background}
+    .btn:hover{transform:translateY(-1px);border-color:#6d7bc0}
+    .btn.primary{background:linear-gradient(135deg,#7c5cff,#5b8def);border-color:transparent;color:white;box-shadow:0 6px 20px rgba(124,92,255,.35)}
+    .btn.primary:hover{filter:brightness(1.06)}
+    .stats-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:20px;padding:20px;backdrop-filter:blur(6px)}
+    .stats-card .big{font-size:2rem;font-weight:800;margin:2px 0}
+    .stats-card .label{color:var(--muted);font-size:.88rem}
+    .progress{height:12px;background:#0c1228;border-radius:999px;overflow:hidden;border:1px solid var(--border);margin:14px 0 8px}
+    .progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#7c5cff,#2dd4bf);border-radius:999px;transition:width .3s}
+    .progress-row{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted)}
+    /* how it works */
+    .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 24px}
+    .how-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .how-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;margin-bottom:10px;background:rgba(124,92,255,.22);color:#d7ceff}
+    .how-card h3{margin:0 0 4px;font-size:.92rem}
+    .how-card p{margin:0;color:var(--muted);font-size:.82rem}
+    /* toolbar */
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px;position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(180deg,var(--bg) 70%, rgba(11,16,32,0));}
+    .search{flex:1 1 280px;position:relative}
+    .search input{width:100%;padding:13px 14px 13px 42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:.94rem}
+    .search input:focus{outline:2px solid rgba(124,92,255,.5);border-color:#7c5cff}
+    .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--soft)}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap}
+    /* modules */
+    .modules{display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
+    .module{background:linear-gradient(180deg,var(--surface),#131a34);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 2px 0 rgba(255,255,255,.03) inset}
+    .module-head{padding:18px 20px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;cursor:pointer}
+    .module-head:hover{background:rgba(255,255,255,.02)}
+    .module-left{display:flex;gap:14px;align-items:flex-start}
+    .mod-num{min-width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(45,212,191,.2));color:#e6deff;border:1px solid rgba(124,92,255,.3)}
+    .module h2{margin:0;font-size:1.1rem;line-height:1.25}
+    .module .goal{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{font-size:.74rem;padding:4px 9px;border-radius:999px;background:#1a2348;border:1px solid #2f3a6a;color:#c3ccef;font-weight:600}
+    .chip.accent{background:rgba(45,212,191,.12);color:#8eeadb;border-color:rgba(45,212,191,.28)}
+    .module-right{text-align:right;color:var(--muted);font-size:.84rem;white-space:nowrap;padding-top:4px}
+    .module-right .count{font-weight:700;color:var(--ink)}
+    .chev{display:inline-block;margin-top:8px;font-size:1rem;color:var(--soft);transition:transform .2s}
+    .module.open .chev{transform:rotate(90deg)}
+    .module-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+    .module.open .module-body{display:block}
+    /* exercise */
+    .exercise{margin-top:16px;background:var(--bg2);border:1px solid #2a3560;border-radius:16px;padding:18px}
+    .exercise.done{border-color:rgba(52,211,153,.4);background:linear-gradient(180deg,#112421,#101b30)}
+    .ex-top{display:flex;gap:14px;align-items:flex-start}
+    .check-wrap{padding-top:2px}
+    .check-wrap input{width:22px;height:22px;accent-color:var(--good);cursor:pointer}
+    .ex-title{margin:0;font-size:1.02rem}
+    .ex-id{color:var(--accent2);font-family:var(--mono);font-size:.78rem;font-weight:500;margin-right:6px}
+    .why{margin:10px 0 14px;padding:12px 14px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.2);border-radius:10px;color:#ddd6ff;font-size:.9rem}
+    .why strong{color:#fff}
+    .section-label{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+    .section-label::after{content:'';height:1px;background:var(--border);flex:1}
+    /* steps */
+    .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+    .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed #28325c}
+    .step:last-child{border-bottom:none;padding-bottom:0}
+    .step-n{min-width:28px;height:28px;border-radius:8px;background:#232d57;color:#cfd7ff;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800}
+    .step-content{flex:1;min-width:0}
+    .step-text{margin:0 0 8px;font-size:.93rem}
+    .cmd-block{position:relative;background:#0a0f1f;border:1px solid #303b68;border-radius:10px;margin:8px 0;overflow:hidden}
+    .cmd-block pre{margin:0;padding:14px 44px 14px 14px;overflow-x:auto;font-family:var(--mono);font-size:.86rem;line-height:1.6;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
+    .cmd-block .prompt{color:#7dd3fc;user-select:none}
+    .copy-btn{position:absolute;top:8px;right:8px;background:#1d274f;color:#c9d2f0;border:1px solid #3a4678;border-radius:7px;padding:5px 8px;font-size:.72rem;font-family:var(--sans);cursor:pointer}
+    .copy-btn:hover{background:#2a3563}
+    .expect,.note{font-size:.84rem;margin:8px 0 0;padding:9px 11px;border-radius:8px}
+    .expect{background:rgba(45,212,191,.08);color:#bceee6;border-left:3px solid #2dd4bf}
+    .note{background:rgba(255,207,92,.08);color:#f7e7b0;border-left:3px solid #ffcf5c}
+    .expect .lbl,.note .lbl{font-weight:700;margin-right:4px}
+    /* info boxes */
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .info-box{padding:13px 14px;border-radius:10px;border:1px solid var(--border);background:#141c38}
+    .info-box h4{margin:0 0 8px;font-size:.84rem}
+    .info-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:.86rem}
+    .info-box li{margin:4px 0}
+    .info-box.check-box{border-color:rgba(255,207,92,.25);background:rgba(255,207,92,.05)}
+    .info-box.check-box h4{color:#ffd97a}
+    .info-box.mistake-box{border-color:rgba(255,122,182,.22);background:rgba(255,122,182,.05)}
+    .info-box.mistake-box h4{color:#ffb3d4}
+    .terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .term{font-size:.72rem;padding:4px 8px;border-radius:6px;background:#1b2448;color:#b9c6ea;border:1px solid #2d3968}
+    details.notes{margin-top:14px}
+    details.notes summary{cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600}
+    details.notes textarea{width:100%;min-height:76px;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0d1328;color:var(--ink);font:inherit;font-size:.9rem;resize:vertical}
+    .footer{padding:20px 0 50px;color:var(--muted);font-size:.86rem}
+    .footer a{color:#b8a7ff}
+    .no-results{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:16px}
+    @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}}
+    @media (max-width: 600px){.how{grid-template-columns:1fr}.module-head{flex-direction:column}.module-right{text-align:left}.toolbar{position:static}.step{gap:10px}.ex-top{gap:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span>●</span> Beginner friendly • hands-on • made for this machine</div>
+        <h1>Learn Linux by <span class="grad">actually doing it.</span></h1>
+        <p class="lead">Simple, step-by-step exercises to follow along with <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a>. Built to help you use the terminal confidently and get job-ready for <strong>Application Support (Operations)</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#modules" id="startBtn">Start learning</a>
+          <a class="btn" href="https://linux-path.com" target="_blank" rel="noopener">Open linux-path.com ↗</a>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="label">Your progress</div>
+        <div class="big" id="statBig">0%</div>
+        <div class="progress"><span id="progressFill"></span></div>
+        <div class="progress-row"><span id="progressText">0 / 0 exercises done</span><span id="progressMod">0 / 0 modules</span></div>
+        <div class="label" style="margin-top:14px; font-size:.8rem; line-height:1.6">Progress is saved in this browser on your device. No account needed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="how">
+      <div class="how-card"><div class="how-num">1</div><h3>Read the lesson</h3><p>Open the matching topic on linux-path.com for the concept.</p></div>
+      <div class="how-card"><div class="how-num">2</div><h3>Type the commands</h3><p>Use your real terminal. Typing builds muscle memory.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h3>Check the result</h3><p>Compare what you see with the expected output and notes.</p></div>
+      <div class="how-card"><div class="how-num">4</div><h3>Mark it done</h3><p>Tick the checkbox and write a quick note for yourself.</p></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search exercises... (try: permissions, logs, grep, systemctl, network)" aria-label="Search exercises" />
+      </div>
+      <div class="filter-row">
+        <button class="btn" id="expandAll" type="button">Expand all</button>
+        <button class="btn" id="collapseAll" type="button">Collapse</button>
+        <button class="btn" id="showTodo" type="button">Show todo only</button>
+        <button class="btn" id="resetProgress" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div id="modules" class="modules"></div>
+    <div class="footer">
+      <p><strong>Safe practice rule:</strong> do exercises in <code style="font-family:var(--mono);background:#1a2348;padding:2px 6px;border-radius:5px">/tmp/opencode/lab</code>. Read commands before running them, especially with <code style="font-family:var(--mono);background:#1a2348;padding:2px 6px;border-radius:5px">sudo</code>. Never run destructive commands on real system files.</p>
+      <p>Made as a local companion for <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a>. Content is original beginner practice material. <span id="machineNote"></span></p>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY = 'linux-path-trainer-v2';
+    let DATA = null;
+    let state = loadState();
+    let showTodoOnly = false;
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { done:{}, notes:{}, open:{} }; }
+      catch { return { done:{}, notes:{}, open:{} }; }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function inlineMd(s){
+      return esc(s)
+        .replace(/`([^`]+)`/g, '<code style="font-family:var(--mono);background:#1a2348;padding:1px 6px;border-radius:5px;color:#d7e3ff;font-size:.92em">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    }
+
+    async function init() {
+      const res = await fetch('data/exercises.json');
+      DATA = await res.json();
+      document.getElementById('machineNote').textContent = DATA.machineNote || '';
+      // open first module by default
+      if (Object.keys(state.open).length === 0 && DATA.modules[0]) state.open[DATA.modules[0].id] = true;
+      render();
+      bindToolbar();
+      registerSW();
+    }
+
+    function allExercises(){ return DATA.modules.flatMap(m => m.exercises); }
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const container = document.getElementById('modules');
+      container.innerHTML = '';
+      const all = allExercises();
+      const doneCount = all.filter(ex => state.done[ex.id]).length;
+      const pct = all.length ? Math.round((doneCount/all.length)*100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('statBig').textContent = pct + '%';
+      document.getElementById('progressText').textContent = `${doneCount} / ${all.length} exercises done`;
+      const modsDone = DATA.modules.filter(m => m.exercises.every(ex => state.done[ex.id])).length;
+      document.getElementById('progressMod').textContent = `${modsDone} / ${DATA.modules.length} modules`;
+
+      let shown = 0;
+      DATA.modules.forEach((m, mi) => {
+        const exercises = m.exercises.filter(ex => {
+          if (showTodoOnly && state.done[ex.id]) return false;
+          if (!q) return true;
+          const hay = [m.title,m.goal,m.chapter,ex.title,ex.why,ex.observe,ex.check,...(ex.terms||[]),...(ex.mistakes||[]),...(m.siteLessons||[]),...(ex.steps||[]).map(s=>[s.text,s.cmd,s.expect,s.note].join(' '))].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+        if ((q || showTodoOnly) && exercises.length === 0) return;
+        shown += exercises.length;
+
+        const modDone = m.exercises.filter(ex => state.done[ex.id]).length;
+        const isOpen = !!state.open[m.id] || ((q || showTodoOnly) && exercises.length > 0);
+        const mod = document.createElement('section');
+        mod.className = 'module' + (isOpen ? ' open' : '');
+        mod.innerHTML = `
+          <div class="module-head" role="button" tabindex="0" aria-expanded="${isOpen}">
+            <div class="module-left">
+              <div class="mod-num">${mi+1}</div>
+              <div>
+                <h2>${esc(m.title.replace(/^Module \d+\s+[—-]\s+/,''))}</h2>
+                <p class="goal">${esc(m.goal)}</p>
+                <div class="chips">
+                  <span class="chip accent">${modDone}/${m.exercises.length} done</span>
+                  ${(m.siteLessons||[]).slice(0,4).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}
+                  ${(m.siteLessons||[]).length>4?`<span class="chip">+${m.siteLessons.length-4} more</span>`:''}
+                </div>
+              </div>
+            </div>
+            <div class="module-right"><div class="count">Module ${mi+1}</div><div class="chev">▶</div></div>
+          </div>
+          <div class="module-body"></div>`;
+        const head = mod.querySelector('.module-head');
+        const toggle = () => { state.open[m.id] = !state.open[m.id]; saveState(); render(); };
+        head.addEventListener('click', (e)=>{ if(e.target.closest('a,button,input,textarea')) return; toggle(); });
+        head.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); toggle(); } });
+        const body = mod.querySelector('.module-body');
+
+        exercises.forEach(ex => {
+          const done = !!state.done[ex.id];
+          const exEl = document.createElement('article');
+          exEl.className = 'exercise' + (done ? ' done' : '');
+          exEl.id = ex.id;
+          const stepsHtml = (ex.steps||[]).map((s, i) => {
+            const cmd = s.cmd ? `
+              <div class="cmd-block">
+                <button class="copy-btn" type="button" data-cmd="${esc(s.cmd)}">Copy</button>
+                <pre><span class="prompt">$ </span>${esc(s.cmd)}</pre>
+              </div>` : '';
+            const expect = s.expect ? `<div class="expect"><span class="lbl">What you should see:</span> ${inlineMd(s.expect)}</div>` : '';
+            const note = s.note ? `<div class="note"><span class="lbl">Note:</span> ${inlineMd(s.note)}</div>` : '';
+            return `<li class="step">
+              <div class="step-n">${i+1}</div>
+              <div class="step-content">
+                <p class="step-text">${inlineMd(s.text)}</p>
+                ${cmd}${expect}${note}
+              </div>
+            </li>`;
+          }).join('');
+
+          const mistakes = (ex.mistakes&&ex.mistakes.length) ? `
+            <div class="info-box mistake-box"><h4>⚠ Common mistakes</h4><ul>${ex.mistakes.map(x=>`<li>${inlineMd(x)}</li>`).join('')}</ul></div>` : '';
+          const checks = `
+            <div class="info-box check-box"><h4>✅ Check yourself</h4><ul><li>${inlineMd(ex.check)}</li></ul></div>`;
+          const terms = (ex.terms&&ex.terms.length) ? `<div class="terms">${ex.terms.map(t=>`<span class="term">${esc(t)}</span>`).join('')}</div>` : '';
+
+          exEl.innerHTML = `
+            <div class="ex-top">
+              <div class="check-wrap"><input type="checkbox" ${done?'checked':''} aria-label="Mark ${esc(ex.id)} done"></div>
+              <div style="flex:1;min-width:0">
+                <h3 class="ex-title"><span class="ex-id">${esc(ex.id.toUpperCase())}</span>${esc(ex.title)}</h3>
+              </div>
+            </div>
+            <div class="why"><strong>Why this matters:</strong> ${inlineMd(ex.why)}</div>
+            <div class="section-label">Step by step</div>
+            <ol class="steps">${stepsHtml}</ol>
+            <div class="info-grid">
+              ${checks}
+              ${mistakes || `<div class="info-box"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>`}
+            </div>
+            ${mistakes ? `<div class="info-box" style="margin-top:12px"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>` : ''}
+            ${terms}
+            <details class="notes" ${state.notes[ex.id] ? 'open' : ''}>
+              <summary>My notes</summary>
+              <textarea placeholder="Write what you learned, what confused you, or commands to remember...">${esc(state.notes[ex.id]||'')}</textarea>
+            </details>`;
+
+          exEl.querySelector('input[type=checkbox]').addEventListener('change', (e) => {
+            state.done[ex.id] = e.target.checked; saveState(); render();
+            const el = document.getElementById(ex.id); if(el) el.scrollIntoView({block:'nearest'});
+          });
+          exEl.querySelector('textarea').addEventListener('input', (e) => { state.notes[ex.id] = e.target.value; saveState(); });
+          exEl.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const cmd = btn.getAttribute('data-cmd');
+              try { await navigator.clipboard.writeText(cmd); btn.textContent='Copied!'; }
+              catch { btn.textContent='Copy failed'; }
+              setTimeout(()=>btn.textContent='Copy', 1200);
+            });
+          });
+          body.appendChild(exEl);
+        });
+
+        container.appendChild(mod);
+      });
+
+      if (!container.children.length) {
+        container.innerHTML = `<div class="no-results"><strong>No exercises match.</strong><p>Try a different search like <code style="font-family:var(--mono)">grep</code>, <code style="font-family:var(--mono)">permissions</code>, or <code style="font-family:var(--mono)">systemctl</code>.</p></div>`;
+      }
+    }
+
+    function bindToolbar(){
+      document.getElementById('search').addEventListener('input', render);
+      document.getElementById('expandAll').addEventListener('click', () => { DATA.modules.forEach(m=>state.open[m.id]=true); saveState(); render(); });
+      document.getElementById('collapseAll').addEventListener('click', () => { DATA.modules.forEach(m=>state.open[m.id]=false); saveState(); render(); });
+      document.getElementById('showTodo').addEventListener('click', (e) => { showTodoOnly = !showTodoOnly; e.target.textContent = showTodoOnly ? 'Showing todo only' : 'Show todo only'; e.target.classList.toggle('primary', showTodoOnly); render(); });
+      document.getElementById('resetProgress').addEventListener('click', () => {
+        if (confirm('Reset all saved checkboxes and notes in this browser?')) { state = {done:{},notes:{},open:{}}; saveState(); render(); }
+      });
+      document.getElementById('startBtn').addEventListener('click', () => {
+        if (DATA && DATA.modules[0]) { state.open[DATA.modules[0].id] = true; saveState(); render(); }
+      });
+    }
+
+    async function registerSW(){
+      if ('serviceWorker' in navigator) {
+        try { await navigator.serviceWorker.register('./sw.js'); } catch(e) { console.warn('SW reg failed', e); }
+      }
+    }
+
+    init().catch(err => {
+      document.getElementById('modules').innerHTML = `<div class="no-results"><strong>Could not load exercises.</strong><p>${esc(err.message)}</p><p>If you opened this as a file, run a local server:<br><code style="font-family:var(--mono)">cd /home/ptalwar/Projects/linux-path-trainer/public && python3 -m http.server 8010</code></p></div>`;
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
