@@ -10,7 +10,7 @@ Hands-on Linux exercises to follow along with [linux-path.com](https://linux-pat
 ## What's inside
 
 - `EXERCISES.md` — full exercise pack (36 exercises across 12 modules) with clear steps, expected output, "check yourself", and 2 journal questions per module.
-- `public/` — an offline-friendly PWA with Aetheria-themed styling. Each module opens in a focused lesson dialog: work through one exercise at a time, then answer two journal questions. Checkboxes, notes, and journal answers are saved in your browser. The Install button appears when your browser allows installing the PWA.
+- `public/` — an offline-friendly PWA with Aetheria-themed styling. Each module opens in a focused lesson dialog: work through one exercise at a time, then answer two journal questions. Checkboxes, notes, and journal answers are saved in your browser. The Install button is always visible; it uses the browser's install prompt when available and shows manual install instructions otherwise.
 
 ## Run the PWA locally
 

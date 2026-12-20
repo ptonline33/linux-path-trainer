@@ -54,6 +54,12 @@
     .btn.teal{background:rgba(20,185,181,.12);border-color:rgba(20,185,181,.35);color:#9ff0ed}
     .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
     .install-btn[hidden]{display:none}
+    .toast{position:fixed;right:18px;bottom:18px;z-index:50;max-width:370px;padding:14px 16px;border-radius:13px;border:1px solid var(--border);
+      background:var(--surface2);box-shadow:var(--shadow);font-size:.85rem;color:var(--ink)}
+    .toast strong{display:block;margin-bottom:5px;color:var(--lime);font-size:.9rem}
+    .toast p{margin:0;color:var(--muted);line-height:1.5}
+    .toast button{margin-top:10px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface3);color:var(--ink);font:inherit;font-size:.75rem;cursor:pointer}
+    .toast[hidden]{display:none}
 
     /* hero */
     .hero{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:stretch;padding:26px 0 30px}
@@ -221,8 +227,14 @@
       <div class="brand-mark" aria-hidden="true">&gt;_</div>
       <div><h1>Linux Path Trainer</h1><p>Omarchy · Aetheria theme · hands-on practice</p></div>
     </div>
-    <button class="btn install-btn" id="installBtn" hidden type="button">⬇ Install app</button>
+    <button class="btn install-btn" id="installBtn" type="button">⬇ Install app</button>
   </header>
+
+  <div class="toast" id="installToast" role="status" aria-live="polite" hidden>
+    <strong>Install from your browser menu</strong>
+    <p>Chrome/Edge: ⋮ → Cast, save, and share → Install page as app. Safari: Share → Add to Home Screen. Firefox: page menu → Install app. Use the HTTPS link so the browser offers it.</p>
+    <button id="dismissToast" type="button">Got it</button>
+  </div>
 
   <main class="wrap">
     <section class="hero">
@@ -537,17 +549,22 @@
 
     function setupInstall() {
       const btn = document.getElementById('installBtn');
+      const toast = document.getElementById('installToast');
       if (window.matchMedia('(display-mode: standalone)').matches) { btn.hidden = true; return; }
-      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; btn.hidden = false; });
+      btn.hidden = false;
+      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
       btn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        btn.hidden = true;
-        console.log('Install prompt outcome:', outcome);
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') { btn.hidden = true; toast.hidden = true; }
+          return;
+        }
+        toast.hidden = false;
       });
-      window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.hidden = true; });
+      window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.hidden = true; toast.hidden = true; });
+      document.getElementById('dismissToast').addEventListener('click', () => { toast.hidden = true; });
     }
 
     async function registerSW(){

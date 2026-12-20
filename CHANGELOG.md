@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-19 — Make PWA Install button always visible with fallback instructions
+
+**Project:** `linux-path-trainer`
+
+### What was done (plain English)
+- The Install button was hidden unless Chrome fired `beforeinstallprompt`, so it looked missing in browsers that do not send that event (or when the browser had already decided not to offer it).
+- The button now always shows. If the browser supports a one-click install prompt it runs; otherwise it opens a short note explaining how to install from the browser menu.
+
+### Technical details
+- `public/index.html`: removed `hidden` from `#installBtn`, added `#installToast` help panel and dismiss button, and rewrote `setupInstall()` so the button is visible by default, uses `deferredPrompt` when available, and falls back to instructions.
+- `public/sw.js`: cache bumped `linux-path-trainer-v3` → `linux-path-trainer-v4`.
+- `README.md` updated to describe the always-visible button.
+
+### Verification
+- Extracted inline JavaScript and ran `node --check` — syntax OK.
+- Loaded in headless Chromium: `#installBtn` is visible and clicking it reveals `#installToast` when no install prompt is available.
+
 ## 2026-12-19 — Aetheria theme, focused lesson dialog, install button, clearer exercises, journal prompts
 
 **Project:** `linux-path-trainer`
