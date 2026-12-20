@@ -4,14 +4,14 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 **Goal:** learn the Linux terminal step by step, understand how this machine works, and become job-ready for **Application Support (Operations)**.
 
-> **Safe practice rule:** do exercises in `/tmp/opencode/lab`. Read every command before running it, especially with `sudo`. Never run destructive commands on real system files.
+> **Safe practice rule:** work in `/tmp/opencode/lab`. Read every command before pressing Enter, especially anything with `sudo`. Never run destructive commands on real system files.
 
 ## How to use
-1. Open a terminal.
-2. Create a safe practice folder: mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab
-3. Read the matching linux-path.com lesson, then do the exercise here.
-4. Type each command yourself (don't just read it).
-5. If stuck: read the note/expectation, use man <command>, then ask for help.
+1. Open the trainer in your browser and choose a module — it opens in a focused lesson dialog.
+2. Follow one exercise at a time in your real terminal. Type each command yourself.
+3. Compare what you see with “What you should see”.
+4. Mark the exercise done, and write a short note if something was confusing.
+5. At the end of the module, answer the two journal questions in your own words.
 
 ## This machine
 - Made for this machine: Omarchy (Arch-based Linux), bash shell, systemd. Commands also work on most Linux systems; package/service names may differ.
@@ -26,11 +26,14 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M1E1 — Who am I and what machine is this?
 
+**By the end you can:** Identify your username, OS, kernel, and shell from a fresh terminal.
+
 **Why this matters:** Before fixing anything, you need to know: what computer is this, what OS, and who are you logged in as.
 
 **Steps**
 1. Open your terminal. You should see a prompt where you can type commands. The prompt usually ends with `$`.
    - What you should see: A blinking cursor after a prompt like `ptalwar@omarchy:~$`
+   - Note: The `$` you see is the prompt — it is not part of the command you type.
 2. Find out your username (who you are logged in as).
    - Command: `whoami`
    - What you should see: ptalwar (or your username)
@@ -64,6 +67,8 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M1E2 — How to get help (the most important skill)
 
+**By the end you can:** Find help for a command with `man`, `whatis`, `which`, and `--help`.
+
 **Why this matters:** You will not remember every command. Good operators know how to find answers quickly.
 
 **Steps**
@@ -84,6 +89,7 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 5. Try built-in help (works for many commands).
    - Command: `ls --help | head -15`
    - What you should see: A short usage summary.
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** When stuck: try `man <command>`, then `<command> --help`, then search the web. On this machine you can also use linux-path.com lessons.
 
@@ -96,6 +102,8 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 **Terms:** man page, option/flag
 
 ### M1E3 — Terminal basics: typing safely and fixing mistakes
+
+**By the end you can:** Type, repeat, and cancel commands without making mistakes.
 
 **Why this matters:** Small typing habits save you from big mistakes.
 
@@ -127,6 +135,13 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 **Terms:** prompt, tab completion, history
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. In your own words, what is the difference between the kernel, the distribution, and the shell?
+2. When you meet a command you do not recognize, what two things can you check before asking someone else?
+
 ---
 
 ## Module 2 — Moving Around Files and Folders
@@ -136,6 +151,8 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 **linux-path.com lessons:** theshell, printworkingdirectorypwdcommand, changedirectorycdcommand, listdirectorieslscommand, touchcommand, filecommand, catcommand, lesscommand
 
 ### M2E1 — Where am I? (pwd, ls, cd)
+
+**By the end you can:** Move between `/`, `/etc`, and your home folder and always know where you are.
 
 **Why this matters:** On servers you usually have no mouse/desktop — only the terminal. You must know where you are.
 
@@ -159,13 +176,17 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 5. Confirm where you are and look around.
    - Command: `pwd && ls`
    - What you should see: `/` and folders like etc, home, var, usr, tmp
+   - Note: `&&` runs the next command only if the first one succeeds.
 6. Go into /etc (system configuration files).
    - Command: `cd /etc`
+   - What you should see: Your prompt now shows `/etc`, and `pwd` would print `/etc`.
 7. See a few files there.
    - Command: `ls | head`
    - What you should see: A few config file names
+   - Note: `| head` shows only the first lines so the output stays readable.
 8. Go back to your home folder.
    - Command: `cd ~`
+   - What you should see: Your prompt shows your home folder, and `pwd` would print `/home/<you>`.
    - Note: `~` is a shortcut for your home folder.
 9. Confirm.
    - Command: `pwd`
@@ -187,14 +208,18 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M2E2 — Look inside files safely
 
+**By the end you can:** Read small and large files with `cat`, `less`, `head`, and `tail`.
+
 **Why this matters:** In support work you read config files and logs all day. Use safe viewers for big files.
 
 **Steps**
 1. Create a practice folder for this course (safe place).
    - Command: `mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab`
+   - What you should see: You are now in `/tmp/opencode/lab`; `pwd` prints that path.
    - Note: `mkdir -p` creates the folder (and parents) if missing. No error if it exists.
 2. Create a small practice file.
    - Command: `echo 'Hello Linux learner' > hello.txt`
+   - What you should see: No output on screen — the text is now inside `hello.txt`.
    - Note: `>` puts text into a file (creates or replaces it).
 3. Show the file contents.
    - Command: `cat hello.txt`
@@ -226,24 +251,32 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M2E3 — Create, copy, move, delete (safely!)
 
+**By the end you can:** Create, copy, move, and delete practice files without touching real data.
+
 **Why this matters:** You need to manage files, but you must avoid deleting the wrong thing.
 
 **Steps**
 1. Make sure you're in the practice area.
    - Command: `cd /tmp/opencode/lab && pwd`
    - What you should see: /tmp/opencode/lab
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Make some folders.
    - Command: `mkdir -p inbox outbox archive`
+   - What you should see: No output; three empty folders now exist.
 3. Create empty files.
    - Command: `touch inbox/note1.txt inbox/note2.txt inbox/note3.txt`
+   - What you should see: No output; three empty files now exist inside `inbox`.
    - Note: `touch` creates an empty file if it doesn't exist.
 4. Put some text in one file.
    - Command: `echo 'important message' > inbox/note1.txt`
+   - What you should see: No output; `note1.txt` now contains your message.
 5. Copy a file.
    - Command: `cp inbox/note1.txt outbox/`
+   - What you should see: No output; a copy is now in `outbox/` and the original is still in `inbox/`.
    - Note: `cp` = copy. Original stays.
 6. Move (rename/move) a file.
    - Command: `mv inbox/note2.txt archive/`
+   - What you should see: No output; `note2.txt` is now in `archive/` and gone from `inbox/`.
    - Note: `mv` moves it. It's gone from inbox.
 7. List everything recursively.
    - Command: `ls -R`
@@ -257,6 +290,7 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
    - What you should see: Error: rm: cannot remove 'archive': Is a directory
 10. Remove a folder and its contents (be careful!).
    - Command: `rm -r archive`
+   - What you should see: No output; the `archive` folder and its contents are deleted.
    - Note: `-r` means recursive (folder + contents). Only use when you're sure.
 
 **What to notice:** Copy = `cp`, move/rename = `mv`, delete = `rm`. Deleting is permanent (no recycle bin). Practice in `/tmp/opencode/lab` only.
@@ -272,12 +306,15 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M2E4 — Find files and commands
 
+**By the end you can:** Locate config files and find which program a command runs.
+
 **Why this matters:** When something is broken, you need to find config files, logs, or programs.
 
 **Steps**
 1. Find files named like '*.conf' under /etc (only 2 levels deep).
    - Command: `find /etc -maxdepth 2 -name '*.conf' | head`
    - What you should see: A short list of .conf files
+   - Note: `| head` shows only the first lines so the output stays readable.
 2. Find where a program is installed.
    - Command: `which python3`
    - What you should see: /usr/bin/python3 (or similar)
@@ -297,6 +334,13 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 **Terms:** find, which, type
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. Why is `pwd` the first command to run when you are unsure where you are?
+2. Explain `cp`, `mv`, and `rm` in one sentence each — and why is `rm -i` safer than plain `rm`?
+
 ---
 
 ## Module 3 — Reading Output and Finding Problems (Text-Fu)
@@ -307,16 +351,22 @@ Companion exercises to follow along with [linux-path.com](https://linux-path.com
 
 ### M3E1 — Save command output to a file
 
+**By the end you can:** Save normal output and error messages to files, and read exit codes.
+
 **Why this matters:** During incidents you often need to save evidence (what you saw) into a file for a ticket.
 
 **Steps**
 1. Make a practice folder.
    - Command: `mkdir -p /tmp/opencode/lab && cd /tmp/opencode/lab`
+   - What you should see: You are in `/tmp/opencode/lab`, ready to create practice files.
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Save output to a file (overwrites the file).
    - Command: `echo 'first line' > out.txt`
+   - What you should see: No output; `out.txt` contains “first line”.
    - Note: `>` sends output to a file instead of the screen.
 3. Add another line (append).
    - Command: `echo 'second line' >> out.txt`
+   - What you should see: No output; `out.txt` now has a second line.
    - Note: `>>` adds to the end without erasing.
 4. Check the file.
    - Command: `cat out.txt`
@@ -332,9 +382,11 @@ second line
 7. Check the exit code of the last command (0 = success, non-zero = problem).
    - Command: `echo $?`
    - What you should see: 2 (or another non-zero number)
+   - Note: `echo $?` prints the exit code of the command you just ran. `0` means success.
 8. Now run a successful command and check exit code.
    - Command: `ls /tmp >/dev/null && echo $?`
    - What you should see: 0
+   - Note: `&&` runs the next command only if the first one succeeds.
 
 **What to notice:** `>` overwrite, `>>` append, `2>` error output. Exit code `0` means success.
 
@@ -348,12 +400,15 @@ second line
 
 ### M3E2 — Pipes and grep: find the line you need
 
+**By the end you can:** Filter command output with pipes and `grep` to find exact lines.
+
 **Why this matters:** Logs can be thousands of lines. You need to filter to the important ones.
 
 **Steps**
 1. See how many users exist on the system.
    - Command: `cat /etc/passwd | wc -l`
    - What you should see: A number
+   - Note: The pipe `|` sends the file contents into `wc -l`, which counts lines.
 2. Find the line for root.
    - Command: `grep root /etc/passwd`
    - What you should see: root:x:0:0:...
@@ -374,6 +429,7 @@ second line
 7. Search running processes.
    - Command: `ps aux | grep bash | head`
    - What you should see: Processes containing bash
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** A pipe `|` connects commands. `grep` finds matching lines. This combo is the #1 log-analysis tool.
 
@@ -387,6 +443,8 @@ second line
 
 ### M3E3 — Sort and count (find the most common thing)
 
+**By the end you can:** Count and rank repeated values in command output.
+
 **Why this matters:** In ops you often ask: which error happens most? which IP is noisy? which user has many processes?
 
 **Steps**
@@ -397,14 +455,11 @@ second line
 2. See which shells are used and how many users use each.
    - Command: `cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr`
    - What you should see: Counts per shell, highest first
-3. Understand that pipeline:
-   - Command: `echo 'sort=order, uniq -c=count, sort -nr=biggest first'`
-   - What you should see: The text you echoed
-   - Note: This pattern is extremely common.
-4. Count words/lines/chars.
+   - Note: Read left to right: cut the field, sort it, count duplicates, then sort by count (biggest first).
+3. Count words/lines/chars.
    - Command: `wc -l /etc/passwd`
    - What you should see: Number of lines
-5. Convert text to lowercase.
+4. Convert text to lowercase.
    - Command: `echo 'ERROR Failed' | tr 'A-Z' 'a-z'`
    - What you should see: error failed
 
@@ -420,11 +475,14 @@ second line
 
 ### M3E4 — Watch a log live (tail -f)
 
+**By the end you can:** Watch a log grow live with `tail -f` and stop it safely.
+
 **Why this matters:** During a deploy or incident you want to watch logs as they happen.
 
 **Steps**
 1. Create a fake app log.
    - Command: `mkdir -p /tmp/opencode/lab && : > /tmp/opencode/lab/app.log`
+   - What you should see: No output; an empty `app.log` is ready in the practice folder.
    - Note: `: > file` empties/creates a file.
 2. In this terminal, watch the log live (it will wait).
    - Command: `tail -f /tmp/opencode/lab/app.log`
@@ -432,11 +490,13 @@ second line
    - Note: Leave this running.
 3. Open a SECOND terminal. Add a log line.
    - Command: `echo "$(date -Is) INFO app started" >> /tmp/opencode/lab/app.log`
+   - What you should see: No output in this terminal — the line was appended to the log.
 4. Add a few more lines.
    - Command: `for i in 1 2 3; do echo "$(date -Is) INFO request=$i status=200" >> /tmp/opencode/lab/app.log; sleep 1; done`
    - What you should see: Lines appear in terminal 1 in real time
 5. Add an error line.
    - Command: `echo "$(date -Is) ERROR request=99 status=500 msg=timeout" >> /tmp/opencode/lab/app.log`
+   - What you should see: No output here; the ERROR line is now in the log file.
 6. Go back to terminal 1 and stop the watcher with Ctrl+C.
    - What you should see: tail stops, prompt returns
 7. Now filter only errors from the saved log.
@@ -445,13 +505,20 @@ second line
 
 **What to notice:** `tail -f` follows new lines in real time. `grep` filters what matters. For systemd services you'll use `journalctl -f` similarly.
 
-**Check yourself:** How would you watch only errors live? (hint: `tail -f file | grep ERROR`)
+**Check yourself:** Finish with a command that shows only the ERROR line from the saved log.
 
 **Common mistakes:**
 - `tail -f` keeps running until you press Ctrl+C.
 - Make sure you append (`>>`) not overwrite (`>`) when adding log lines.
 
 **Terms:** tail -f, follow logs, real-time
+
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. A log has 10,000 lines. How would you find only the lines containing `error` and save them to a file?
+2. What does `sort | uniq -c | sort -nr` do, and when would you use it?
 
 ---
 
@@ -463,13 +530,15 @@ second line
 
 ### M4E1 — Read permission strings
 
+**By the end you can:** Read a permission string and say who can read, write, and execute.
+
 **Why this matters:** 'Permission denied' is one of the most common issues in support.
 
 **Steps**
 1. Look at permissions of a normal file.
    - Command: `ls -l /etc/os-release`
    - What you should see: -rw-r--r-- 1 root root ... /etc/os-release
-   - Note: Read it as: owner can read+write, group can read, others can read.
+   - Note: Read the string in three chunks: owner, group, everyone else. `r` = read, `w` = write, `x` = execute.
 2. Look at a protected file.
    - Command: `ls -l /etc/shadow`
    - What you should see: -rw------- (or similar), owner root
@@ -478,12 +547,9 @@ second line
    - Command: `ls -ld /tmp`
    - What you should see: drwxrwxrwt ...
    - Note: `d` means directory. `t` at the end is the sticky bit (special rule).
-4. Learn the meaning:
-   - Command: `echo 'r=read w=write x=execute; 3 groups: owner/group/others'`
-   - Note: Example: rwx r-x r-- means owner=all, group=read+execute, others=read only.
-5. Use stat for a clear view.
+4. Use stat for a clear view.
    - Command: `stat /etc/os-release`
-   - What you should see: Shows Access (permissions), Uid, Gid, etc.
+   - What you should see: Shows Access, Uid, Gid, and file type.
 
 **What to notice:** Permissions control access. If a script won't run or a file can't be read, check permissions first.
 
@@ -497,19 +563,26 @@ second line
 
 ### M4E2 — Change permissions safely (practice folder only)
 
+**By the end you can:** Change permissions in the practice folder with `chmod`.
+
 **Why this matters:** You'll need to make scripts executable or protect files.
 
 **Steps**
 1. Go to practice folder.
    - Command: `mkdir -p /tmp/opencode/lab/perms && cd /tmp/opencode/lab/perms`
+   - What you should see: You are in `/tmp/opencode/lab/perms`.
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Create a file and view permissions.
    - Command: `echo 'secret' > secret.txt && ls -l secret.txt`
    - What you should see: Shows default permissions
+   - Note: `&&` runs the next command only if the first one succeeds.
 3. Make it private (owner read/write only).
    - Command: `chmod 600 secret.txt && ls -l secret.txt`
    - What you should see: -rw-------
+   - Note: `600` means the owner can read and write; group and everyone else get nothing.
 4. Make a tiny script.
    - Command: `printf '#!/usr/bin/env bash\necho hello from script\n' > hello.sh`
+   - What you should see: No output; a small script file named `hello.sh` was created.
 5. Try to run it.
    - Command: `./hello.sh`
    - What you should see: Permission denied
@@ -517,8 +590,7 @@ second line
 6. Add execute permission and run again.
    - Command: `chmod +x hello.sh && ./hello.sh`
    - What you should see: hello from script
-7. See numeric/letter modes:
-   - Command: `echo '600 = rw-------, 644 = rw-r--r--, 755 = rwxr-xr-x'`
+   - Note: `&&` runs the next command only if the first one succeeds.
 
 **What to notice:** `chmod` changes permissions. `+x` makes a file executable. Use numeric modes when you need exact control.
 
@@ -532,13 +604,18 @@ second line
 
 ### M4E3 — Fix a fake 'permission denied' problem
 
+**By the end you can:** Diagnose and fix a fake “Permission denied” problem.
+
 **Why this matters:** Practice a realistic troubleshooting flow.
 
 **Steps**
 1. Create a fake app config.
    - Command: `mkdir -p /tmp/opencode/lab/app && echo 'port=8080' > /tmp/opencode/lab/app/config.ini`
+   - What you should see: No output; a practice config file with `port=8080` now exists.
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Break permissions.
    - Command: `chmod 000 /tmp/opencode/lab/app/config.ini`
+   - What you should see: No output; the file now has no read or write permissions at all.
 3. Try to read it (this simulates the error).
    - Command: `cat /tmp/opencode/lab/app/config.ini`
    - What you should see: Permission denied
@@ -547,6 +624,7 @@ second line
    - What you should see: ---------- (no permissions)
 5. Fix: give owner read/write, others read.
    - Command: `chmod 644 /tmp/opencode/lab/app/config.ini`
+   - What you should see: No output; the file is readable again.
 6. Verify.
    - Command: `cat /tmp/opencode/lab/app/config.ini`
    - What you should see: port=8080
@@ -561,6 +639,13 @@ second line
 
 **Terms:** troubleshooting, least privilege
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. You see `-rw-r-----` on a file. Who can read it, who can write it, and who can run it?
+2. Why is `chmod 777` usually the wrong fix for “Permission denied”? What would you check first instead?
+
 ---
 
 ## Module 5 — Users, Groups & sudo
@@ -570,6 +655,8 @@ second line
 **linux-path.com lessons:** usersandgroups, rootuser, etcpasswdfile, etcgroupfile, usermanagementtools
 
 ### M5E1 — Who am I and what access do I have?
+
+**By the end you can:** Check your user ID and group memberships with `id` and `groups`.
 
 **Why this matters:** Access issues are common: 'I can't run this' / 'I can't read that folder'.
 
@@ -604,6 +691,8 @@ second line
 
 ### M5E2 — Where user/group info is stored
 
+**By the end you can:** Find user and group records in `/etc/passwd` and `/etc/group`.
+
 **Why this matters:** Knowing these files helps you understand system accounts.
 
 **Steps**
@@ -616,6 +705,7 @@ second line
 3. Find the wheel/sudo group members.
    - Command: `getent group wheel 2>/dev/null || getent group sudo 2>/dev/null`
    - What you should see: Shows who is in admin group
+   - Note: `2>/dev/null` hides error messages so the useful lines are easier to see.
 4. See root's account.
    - Command: `getent passwd root`
    - What you should see: root:x:0:0:...:/root:/bin/bash
@@ -630,6 +720,8 @@ second line
 **Terms:** /etc/passwd, /etc/group
 
 ### M5E3 — Using sudo safely
+
+**By the end you can:** Run one command with `sudo` and drop the cached credential afterward.
 
 **Why this matters:** sudo gives temporary admin power. Use it carefully.
 
@@ -648,6 +740,7 @@ second line
    - What you should see: Contents or empty (but no permission error)
 5. Drop cached sudo credentials (good habit after admin work).
    - Command: `sudo -k`
+   - What you should see: No output; sudo will ask for your password again next time.
 
 **What to notice:** Use `sudo` only for the specific command that needs it. Don't stay as root all day.
 
@@ -659,6 +752,13 @@ second line
 
 **Terms:** sudo, root, least privilege
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. What does `id` tell you, and why is it a useful first step for an access problem?
+2. Why is `sudo <one command>` safer than staying logged in as root all day?
+
 ---
 
 ## Module 6 — Processes: What's Running
@@ -669,21 +769,26 @@ second line
 
 ### M6E1 — See what's running
 
+**By the end you can:** List running processes and understand PIDs.
+
 **Why this matters:** When an app is 'down' or 'slow', first check if its process exists.
 
 **Steps**
 1. See a snapshot of processes.
    - Command: `ps aux | head -15`
    - What you should see: Columns like USER PID %CPU %MEM ... COMMAND
+   - Note: `| head` shows only the first lines so the output stays readable.
 2. Find your own shell process.
    - Command: `echo $$ && ps -p $$ -o pid,ppid,user,cmd`
    - What you should see: Shows your shell PID and its parent PID
+   - Note: `&&` runs the next command only if the first one succeeds.
 3. Live process view (press q to quit).
    - Command: `top`
    - What you should see: A live updating table. Press `q` to exit.
 4. Find processes by name.
    - Command: `pgrep -a bash | head`
    - What you should see: PIDs and commands containing 'bash'
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** Every running program is a process with a PID (process ID). `ps` is a snapshot, `top` is live.
 
@@ -697,28 +802,37 @@ second line
 
 ### M6E2 — Start/stop a process safely
 
+**By the end you can:** Stop a practice process politely, then force-stop one only if needed.
+
 **Why this matters:** Sometimes you need to stop a stuck program.
 
 **Steps**
 1. Start a harmless background process (sleep for 300 seconds).
    - Command: `sleep 300 &`
    - What you should see: Shows [1] and a PID
+   - Note: The `&` at the end puts the command in the background so you get your prompt back.
 2. Capture its PID.
    - Command: `PID=$!; echo $PID`
    - What you should see: A number (the process ID)
+   - Note: `PID=$!` saves the background process ID in a variable so later commands can use it.
 3. Confirm it's running.
    - Command: `ps -p $PID -o pid,stat,cmd`
-   - What you should see: Shows sleep process, STAT S or similar
+   - What you should see: Shows the `sleep` process with STAT `S` (sleeping).
 4. Ask it to stop politely (SIGTERM).
    - Command: `kill $PID`
+   - What you should see: No output if it worked; the process was asked to stop.
    - Note: Default kill signal is SIGTERM (15) = polite request to stop.
 5. Check if it's gone.
    - Command: `ps -p $PID || echo 'process stopped'`
    - What you should see: process stopped
+   - Note: `||` means “if the first command fails, run this instead”.
 6. Now practice force-kill (only when needed). Start another.
    - Command: `sleep 300 & PID=$!; echo $PID`
+   - What you should see: A PID number is printed, just like the first background process.
+   - Note: This starts another practice process and saves its PID.
 7. Force kill (SIGKILL = immediate).
    - Command: `kill -9 $PID`
+   - What you should see: No output if it worked; the process was stopped immediately.
    - Note: `-9` is SIGKILL. Use as last resort.
 8. Confirm gone.
    - Command: `ps -p $PID || echo 'gone'`
@@ -735,6 +849,8 @@ second line
 **Terms:** signal, SIGTERM, SIGKILL, kill
 
 ### M6E3 — Background and foreground jobs
+
+**By the end you can:** Pause, background, and resume a long-running command.
 
 **Why this matters:** If you start a long command in the wrong terminal mode, you can move it to background.
 
@@ -768,6 +884,13 @@ second line
 
 **Terms:** job control, foreground, background, Ctrl+Z
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. What is a PID, and how do you find the PID of a process you want to stop?
+2. Why try `kill` (SIGTERM) before `kill -9` (SIGKILL)?
+
 ---
 
 ## Module 7 — Services and Logs (systemd)
@@ -778,12 +901,15 @@ second line
 
 ### M7E1 — Check a service status
 
+**By the end you can:** Check whether a systemd service is active and enabled.
+
 **Why this matters:** First question in many tickets: 'is the service running?'
 
 **Steps**
 1. Check the NetworkManager service status.
    - Command: `systemctl status NetworkManager --no-pager | head -20`
    - What you should see: Shows active (running) or other state
+   - Note: `| head` shows only the first lines so the output stays readable.
 2. Ask a simple yes/no style question: is it active?
    - Command: `systemctl is-active NetworkManager`
    - What you should see: active
@@ -793,6 +919,7 @@ second line
 4. List running services (first 15).
    - Command: `systemctl list-units --type=service --state=running --no-pager | head -15`
    - What you should see: A list of running services
+   - Note: `| head` shows only the first lines so the output stays readable.
 5. See failed services.
    - Command: `systemctl --failed --no-pager`
    - What you should see: Hopefully none; if any, they need attention
@@ -808,6 +935,8 @@ second line
 **Terms:** service, systemd, systemctl, active, enabled
 
 ### M7E2 — Read logs with journalctl
+
+**By the end you can:** Read recent and live logs for a service with `journalctl`.
 
 **Why this matters:** When a service fails, logs usually tell you why.
 
@@ -841,6 +970,8 @@ second line
 
 ### M7E3 — Packages (what is installed)
 
+**By the end you can:** Query installed packages and find which package owns a command.
+
 **Why this matters:** Sometimes the issue is a missing or wrong package version.
 
 **Steps**
@@ -850,12 +981,14 @@ second line
 2. See info about an installed package (bash).
    - Command: `pacman -Qi bash | head -15`
    - What you should see: Name, version, install reason, etc.
+   - Note: `| head` shows only the first lines so the output stays readable.
 3. Find which package owns a command.
    - Command: `pacman -Qo /usr/bin/ls`
    - What you should see: ... is owned by coreutils ...
 4. Search for a package (example).
    - Command: `pacman -Ss ripgrep | head -5`
    - What you should see: Package results
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** On Omarchy/Arch use `pacman`. On Ubuntu/Debian use `apt`, on Fedora use `dnf`. The idea is the same: query/install/update packages.
 
@@ -867,6 +1000,13 @@ second line
 
 **Terms:** package manager, pacman, install, query
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. Explain the difference between a service being `active` and being `enabled`.
+2. If a service failed at 9:15 this morning, what `journalctl` command would show its logs from around that time?
+
 ---
 
 ## Module 8 — Disk and Filesystem Basics
@@ -876,6 +1016,8 @@ second line
 **linux-path.com lessons:** filesystemhierarchy, diskusage, mountingandunmountingfilesystems, etcfstabfilesystemtable, inodes, symlinks
 
 ### M8E1 — Check disk space (the 'disk full' check)
+
+**By the end you can:** Check disk and inode usage when someone reports a full disk.
 
 **Why this matters:** Disk full can break apps, databases, and logins.
 
@@ -887,12 +1029,14 @@ second line
 2. Check inode usage too.
    - Command: `df -i | head`
    - What you should see: Inode counts and IUse%
+   - Note: `| head` shows only the first lines so the output stays readable.
 3. See block devices/disks.
    - Command: `lsblk`
    - What you should see: Disk/partition tree
 4. Find biggest folders under /var (common log/data area).
    - Command: `sudo du -sh /var/* 2>/dev/null | sort -h | tail -10`
    - What you should see: Largest folders at bottom
+   - Note: `2>/dev/null` hides error messages so the useful lines are easier to see.
 
 **What to notice:** If Use% is near 100%, disk is full. Also check inodes (`df -i`) — many tiny files can fill inodes.
 
@@ -906,6 +1050,8 @@ second line
 
 ### M8E2 — Know important Linux folders
 
+**By the end you can:** Know which Linux folders hold configs, logs, programs, and user files.
+
 **Why this matters:** Knowing where things live saves time during support.
 
 **Steps**
@@ -914,12 +1060,16 @@ second line
    - What you should see: bin etc home var usr tmp opt ...
 2. Remember this map:
    - Command: `echo 'etc=config, var/log=logs, home=user files, tmp=temp, usr/bin=programs'`
+   - What you should see: The folder map is printed back to you.
+   - Note: This is a memory aid, not a spell to memorize — the folders are explored in the next steps.
 3. Look inside /var/log.
    - Command: `ls /var/log | head`
    - What you should see: Log files/folders
+   - Note: `| head` shows only the first lines so the output stays readable.
 4. Look inside /etc.
    - Command: `ls /etc | head`
    - What you should see: Config files
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** Configs usually in `/etc`. Logs in `/var/log`. App data often in `/var/lib` or `/opt`. User files in `/home`.
 
@@ -932,15 +1082,21 @@ second line
 
 ### M8E3 — Symlinks (shortcuts/pointers)
 
+**By the end you can:** Create, follow, and recognize a broken symlink.
+
 **Why this matters:** Symlinks are used a lot (configs, current releases, service files). A broken symlink can break apps.
 
 **Steps**
 1. Go to practice area.
    - Command: `mkdir -p /tmp/opencode/lab/links && cd /tmp/opencode/lab/links`
+   - What you should see: You are in `/tmp/opencode/lab/links`.
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Create a real file.
    - Command: `echo 'version 1' > real.txt`
+   - What you should see: No output; `real.txt` contains “version 1”.
 3. Create a symlink pointing to it.
    - Command: `ln -s real.txt current.txt`
+   - What you should see: No output; `current.txt` now points to `real.txt`.
 4. List with details.
    - Command: `ls -l`
    - What you should see: current.txt -> real.txt
@@ -950,18 +1106,26 @@ second line
 6. Break the link by removing the real file.
    - Command: `rm real.txt && ls -l current.txt`
    - What you should see: current.txt points to missing target (often shown in red)
+   - Note: `&&` runs the next command only if the first one succeeds.
 7. Read broken link (fails).
    - Command: `cat current.txt`
    - What you should see: No such file or directory
 
 **What to notice:** A symlink points to a path. If the target is gone, the symlink is broken.
 
-**Check yourself:** How can you find broken symlinks? (hint: `find /path -xtype l`)
+**Check yourself:** Explain in one sentence what a symlink points to and how you can tell it is broken.
 
 **Common mistakes:**
 - Deleting a symlink usually does not delete the target (but be careful).
 
 **Terms:** symlink, target, broken link
+
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. A user says “the server is full.” Which two commands would you run first, and what would each tell you?
+2. What does a symlink do, and how can a broken symlink make an app fail?
 
 ---
 
@@ -972,6 +1136,8 @@ second line
 **linux-path.com lessons:** networkbasics, networkaddressing, dhcpoverview, dnsprocess, networkinterfaces
 
 ### M9E1 — Check your IP and network info
+
+**By the end you can:** Find your IP address, default route, and DNS servers.
 
 **Why this matters:** First step for network issues: does this machine have an IP and route?
 
@@ -998,6 +1164,8 @@ second line
 
 ### M9E2 — Is it DNS or the network?
 
+**By the end you can:** Tell the difference between a DNS problem and a network problem.
+
 **Why this matters:** A classic issue: 'website not working' — is name resolution broken or is network down?
 
 **Steps**
@@ -1013,6 +1181,7 @@ second line
 4. Try curl to a website.
    - Command: `curl -I -s https://example.com | head -5`
    - What you should see: HTTP/2 200 or similar
+   - Note: `| head` shows only the first lines so the output stays readable.
 
 **What to notice:** If IP ping works but name ping fails, suspect DNS. If both fail, suspect network/firewall/gateway.
 
@@ -1024,6 +1193,8 @@ second line
 **Terms:** ping, DNS, curl, ICMP
 
 ### M9E3 — Check ports and listening services
+
+**By the end you can:** See which ports are listening and which process owns them.
 
 **Why this matters:** If an app is 'up' but users can't connect, maybe it's not listening on the right port.
 
@@ -1049,6 +1220,13 @@ second line
 
 **Terms:** port, listen, ss, localhost, connection refused
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. `ping 1.1.1.1` works but `ping example.com` fails. What does that tell you?
+2. What does “connection refused” usually mean, and how is it different from a timeout?
+
 ---
 
 ## Module 10 — Troubleshooting Like Support
@@ -1058,6 +1236,8 @@ second line
 **linux-path.com lessons:** systemlogging, generallogging, ping, traceroute, netstat
 
 ### M10E1 — The 60-second health check
+
+**By the end you can:** Run a five-command health check on any machine.
 
 **Why this matters:** When someone says 'server is broken', do a quick baseline first.
 
@@ -1089,18 +1269,23 @@ second line
 
 ### M10E2 — Find top CPU/memory processes
 
+**By the end you can:** Find the processes using the most CPU and memory.
+
 **Why this matters:** For 'slow server' or 'app crashing' reports.
 
 **Steps**
 1. Show top CPU processes.
    - Command: `ps aux --sort=-%cpu | head -10`
    - What you should see: Highest CPU at top
+   - Note: `| head` shows only the first lines so the output stays readable.
 2. Show top memory processes.
    - Command: `ps aux --sort=-%mem | head -10`
    - What you should see: Highest MEM at top
+   - Note: `| head` shows only the first lines so the output stays readable.
 3. Check load vs CPU cores.
    - Command: `echo cores=$(nproc) && uptime`
    - What you should see: Compare load average to core count
+   - Note: `&&` runs the next command only if the first one succeeds.
 
 **What to notice:** If load is much higher than cores for long periods, CPU is overloaded. Check which process is responsible.
 
@@ -1114,14 +1299,18 @@ second line
 
 ### M10E3 — A simple incident workflow
 
+**By the end you can:** Work through a ticket with a repeatable, evidence-first checklist.
+
 **Why this matters:** Use a repeatable method instead of guessing.
 
 **Steps**
 1. Practice the method mentally with this scenario: 'Users say app returns 500 error'.
    - Command: `echo '1) Confirm 2) Check service 3) Check logs 4) Check resources 5) Fix 6) Verify'`
+   - What you should see: The six-step checklist is printed back to you.
 2. Step 1 - confirm the symptom (example local web check).
    - Command: `curl -I -s https://example.com | head -2`
    - What you should see: Shows HTTP response
+   - Note: `| head` shows only the first lines so the output stays readable.
 3. Step 2 - check a service.
    - Command: `systemctl is-active NetworkManager`
    - What you should see: active
@@ -1131,6 +1320,7 @@ second line
 5. Step 4 - quick health.
    - Command: `uptime && free -h | head -2 && df -h | head -5`
    - What you should see: Health snapshot
+   - Note: `| head` shows only the first lines so the output stays readable.
 6. Write a tiny incident note.
    - Command: `cat > /tmp/opencode/lab/incident-note.txt << 'TXT'
 Symptom: example app returned error
@@ -1141,6 +1331,7 @@ Verification: (fill in)
 TXT
 cat /tmp/opencode/lab/incident-note.txt`
    - What you should see: Your note prints back
+   - Note: A heredoc (`<< 'TXT'`) lets you type several lines into a file until the word `TXT` appears.
 
 **What to notice:** Good support engineers communicate clearly: symptom, impact, checks, cause, fix, verification.
 
@@ -1152,6 +1343,13 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 **Terms:** incident, runbook, symptom, root cause
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. Write down five checks you would run in the first minute of a “server is slow” ticket.
+2. Why record symptom, checks, cause, fix, and verification instead of simply saying “fixed”?
+
 ---
 
 ## Module 11 — Real App Support Scenarios
@@ -1162,12 +1360,15 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 ### M11E1 — Scenario: Port already in use
 
+**By the end you can:** Diagnose an “Address already in use” failure on a practice port.
+
 **Why this matters:** A common deploy/startup failure.
 
 **Steps**
 1. Start a tiny test web server on port 8765 in background.
    - Command: `python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/opencode/lab/http.log 2>&1 & echo PID=$!`
    - What you should see: Shows a PID
+   - Note: Everything after the first `>` goes into a log file, and `&` runs the server in the background.
 2. Confirm it's working.
    - Command: `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765`
    - What you should see: 200
@@ -1180,6 +1381,7 @@ cat /tmp/opencode/lab/incident-note.txt`
 5. Stop it.
    - Command: `kill $(ss -tlnp | grep 8765 | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -1) 2>/dev/null; echo stopped`
    - What you should see: stopped
+   - Note: This extracts the PID from the `ss` output and stops only that practice server.
 
 **What to notice:** Diagnosis: check the port with `ss -tlnp`. Fix: stop the old/conflicting process or use correct port.
 
@@ -1192,17 +1394,22 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 ### M11E2 — Scenario: Find which service uses a port
 
+**By the end you can:** Find which process is using a specific port.
+
 **Why this matters:** Useful when a service won't start.
 
 **Steps**
 1. List listening ports with process names.
    - Command: `sudo ss -tulpen | head -20`
    - What you should see: Ports with users/processes
+   - Note: `| head` shows only the first lines so the output stays readable.
 2. Pick one port and query it.
    - Command: `sudo ss -tulpen | grep ':53' | head -5 || echo 'no port 53 listener found (that is ok)'`
    - What you should see: A match or message
+   - Note: `| head` shows only the first lines so the output stays readable.
 3. Explain to yourself:
    - Command: `echo 'If my app needs port X but another process owns it, I must stop/reconfigure one of them.'`
+   - What you should see: The sentence is printed back to you — read it once and remember the idea.
 
 **What to notice:** `ss -tulpen` is your go-to command for port ownership.
 
@@ -1215,11 +1422,15 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 ### M11E3 — Scenario: simple backup/copy with rsync
 
+**By the end you can:** Safely copy a folder with `rsync` using a dry run first.
+
 **Why this matters:** Safe file copy is common in ops.
 
 **Steps**
 1. Create source files.
    - Command: `mkdir -p /tmp/opencode/lab/src /tmp/opencode/lab/dst && echo one > /tmp/opencode/lab/src/a.txt && echo two > /tmp/opencode/lab/src/b.txt`
+   - What you should see: No output; `src/` has two files and `dst/` is empty.
+   - Note: `&&` runs the next command only if the first one succeeds.
 2. Do a dry run (shows what would happen, changes nothing).
    - Command: `rsync -avhn /tmp/opencode/lab/src/ /tmp/opencode/lab/dst/`
    - What you should see: Lists files that would be copied
@@ -1239,6 +1450,13 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 **Terms:** rsync, backup, dry-run
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. A deploy fails with “Address already in use.” What commands would you use to diagnose it, in what order?
+2. Why do an `rsync -n` dry run before a real copy, and what does the trailing slash on `src/` change?
+
 ---
 
 ## Module 12 — Capstone: Prove You're Ready
@@ -1247,25 +1465,43 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 ### M12E1 — Capstone checklist
 
+**By the end you can:** Complete a short, unassisted support-readiness checklist.
+
 **Why this matters:** This is a mini practical test. Try each task yourself first.
 
 **Steps**
 1. 1) Identity: show username, hostname, OS name, kernel version.
    - Command: `whoami && hostname && grep PRETTY_NAME /etc/os-release && uname -r`
+   - What you should see: Your username, hostname, OS name, and kernel version appear on one line.
+   - Note: `&&` runs each command in order, stopping if one fails.
 2. 2) Health: show uptime, memory, disk usage.
    - Command: `uptime && echo '---' && free -h && echo '---' && df -h /`
+   - What you should see: Uptime, memory, and disk usage appear with `---` separators.
+   - Note: `&&` runs the next command only if the first one succeeds.
 3. 3) Processes: show top 5 memory-using processes.
    - Command: `ps aux --sort=-%mem | head -6`
+   - What you should see: Six lines: a header plus the five processes using the most memory.
+   - Note: `| head` shows only the first lines so the output stays readable.
 4. 4) Network: show your IP and default route.
    - Command: `ip -br addr && echo '---' && ip route | head -5`
+   - What you should see: Interface addresses, a separator, then the routing table.
+   - Note: `| head` shows only the first lines so the output stays readable.
 5. 5) Ports: show listening TCP ports.
    - Command: `ss -tlnp | head -10`
+   - What you should see: A header plus the first ten listening TCP ports.
+   - Note: `| head` shows only the first lines so the output stays readable.
 6. 6) Logs: count errors in current boot and show last 5.
    - Command: `journalctl -p err -b --no-pager | tee /tmp/opencode/lab/err.log | wc -l && echo '---' && tail -5 /tmp/opencode/lab/err.log`
+   - What you should see: An error count, a separator, then the last five error lines.
+   - Note: `tee` both shows the output and saves it to a file, so you can count and inspect the errors.
 7. 7) Files: create /tmp/opencode/lab/capstone/secret.txt containing 'hello' and make it owner-only.
    - Command: `mkdir -p /tmp/opencode/lab/capstone && echo hello > /tmp/opencode/lab/capstone/secret.txt && chmod 600 /tmp/opencode/lab/capstone/secret.txt && ls -l /tmp/opencode/lab/capstone/secret.txt`
+   - What you should see: A long permission string ending in `secret.txt`; it should start with `-rw-------`.
+   - Note: `600` makes the file owner-only. Always confirm with `ls -l` after changing permissions.
 8. 8) Service: check if NetworkManager is active and enabled.
    - Command: `systemctl is-active NetworkManager && systemctl is-enabled NetworkManager`
+   - What you should see: Two words: the active state, then the enabled state (for example `active` and `enabled`).
+   - Note: `&&` runs the next command only if the first one succeeds.
 
 **What to notice:** If you can do these, you have a solid beginner foundation for Linux application support.
 
@@ -1276,20 +1512,11 @@ cat /tmp/opencode/lab/incident-note.txt`
 
 **Terms:** capstone
 
+### Reflect & journal
+
+Answer these in your own words before leaving the module. The app saves your answers in this browser.
+
+1. Which two areas of the trainer would you revisit first, and why?
+2. Without looking back, list the commands you would use to check identity, health, network, logs, and a service.
+
 ---
-
-## Ops quick cheat sheet
-
-| Situation | Commands to try |
-|---|---|
-| Who/where am I | `whoami`, `pwd`, `hostname`, `id` |
-| System info | `uname -a`, `cat /etc/os-release`, `uptime` |
-| Disk full | `df -h`, `df -i`, `du -sh /var/* | sort -h` |
-| Service down | `systemctl status <svc>`, `journalctl -u <svc> -n 50 --no-pager` |
-| Errors in logs | `journalctl -p err -b --no-pager | tail` |
-| High CPU/memory | `top`, `ps aux --sort=-%cpu | head`, `free -h` |
-| Network/DNS issue | `ip -br addr`, `ip route`, `ping -c3 1.1.1.1`, `getent hosts example.com`, `curl -I https://example.com` |
-| Port in use | `ss -tulpen | head` |
-| Permission denied | `ls -l`, `stat`, `id`, `chmod/chown` (carefully) |
-
-_Total exercises: 36. Generated 2026-12-18._

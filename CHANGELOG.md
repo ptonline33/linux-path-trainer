@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-19 — Aetheria theme, focused lesson dialog, install button, clearer exercises, journal prompts
+
+**Project:** `linux-path-trainer`
+
+### What was done (plain English)
+- Changed the whole look to match the Aetheria Omarchy theme currently running on this machine (dark plum background with red/coral, teal, lime, and orange accents).
+- Changed the workflow so a module opens in a focused, full-screen lesson dialog. You move through one exercise at a time instead of scrolling one giant accordion; at the end of each module there are two journal questions.
+- Added a PWA Install button that appears only when the browser says the app can be installed.
+- Reworked all 36 exercises to be clearer for a beginner: each step now has a plain instruction, a single command to type, what you should see, and a short explanation; added a “by the end you can” outcome to every exercise.
+- Added two journal questions to every module (24 total) to check understanding in your own words.
+
+### Technical details
+- `public/index.html`: complete rewrite with Aetheria CSS variables, native `<dialog>` lesson view with exercise navigation, journal panel, per-exercise notes, copy buttons, progress tracking, search/todo filter, and `beforeinstallprompt` install flow.
+- `public/data/exercises.json`: added `outcome` to all 36 exercises, `journalQuestions` to all 12 modules, rewrote/clarified 40 expected outputs, removed three “echo an explanation” pseudo-steps, and added explanatory notes to compound commands.
+- `EXERCISES.md`: regenerated from the JSON so the markdown and app stay in sync (now includes outcomes and journal questions).
+- `public/manifest.webmanifest`: `theme_color` `#BE3F50`, `background_color` `#0e091d`; `public/sw.js`: cache bumped to `linux-path-trainer-v3`; `README.md` updated for the dialog workflow.
+- Storage key moved to `linux-path-trainer-v3` with automatic migration of old `done`/`notes` data.
+
+### Verification
+- `python3 -m json.tool public/data/exercises.json` passed; confirmed 12 modules, 36 exercises, 2 journal questions per module, and no generic placeholder expectations.
+- Extracted inline JavaScript and ran `node --check` — syntax OK.
+- Served `public/` on port 8010 and loaded in headless Chromium: 12 module cards rendered, dialog opened with 4 nav items, 6 steps and 5 copy buttons in exercise 1, journal view showed 2 textareas, journal answer saved to localStorage, and the dialog closed on “Finish module”.
+- Confirmed no browser console errors in headless Chromium.
+
 ## 2026-12-18 — Created Linux Path Trainer (exercises + PWA)
 
 **Project:** `linux-path-trainer`

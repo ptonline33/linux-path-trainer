@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#BE3F50" />
   <meta name="description" content="Beginner-friendly Linux exercises for terminal skills and Application Support (Operations). Follow along with linux-path.com." />
   <title>Linux Path Trainer</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -11,347 +11,553 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    /* Aetheria Omarchy palette — the theme currently running on this machine. */
     :root{
-      --bg:#0b1020; --bg2:#111936; --surface:#151d3a; --surface2:#1a2447; --surface3:#202b52;
-      --ink:#eef2ff; --muted:#aab4d6; --soft:#7f8ab3;
-      --accent:#7c5cff; --accent2:#2dd4bf; --accent3:#ff7ab6; --warm:#ffcf5c;
-      --border:#2a3563; --good:#34d399; --goodbg:#132a24;
-      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.25);
+      --bg:#0e091d; --bg2:#140d26; --surface:#180f2c; --surface2:#1e1436; --surface3:#261a43;
+      --ink:#efe9f7; --muted:#b2a5c5; --soft:#847596;
+      --accent:#BE3F50; --accent2:#14B9B5; --accent3:#c8e967; --warm:#FF7F41; --violet:#9147a8;
+      --border:#3a2456; --border-soft:#2a193f;
+      --good:#7cd699; --goodbg:rgba(124,214,153,.09);
+      --warn:#FF7F41; --bad:#E20342;
+      --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
       --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans:'DM Sans', system-ui, -apple-system, sans-serif;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:var(--sans);background:radial-gradient(1200px 600px at 10% -10%, #2a1f5e 0%, transparent 60%), radial-gradient(900px 500px at 90% 0%, #133b45 0%, transparent 55%), var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
-    a{color:#b8a7ff}
+    body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.55;min-height:100vh;
+      background:
+        radial-gradient(1000px 520px at 8% -8%, rgba(190,63,80,.26) 0%, transparent 60%),
+        radial-gradient(820px 520px at 94% 0%, rgba(20,185,181,.16) 0%, transparent 55%),
+        radial-gradient(700px 500px at 50% 110%, rgba(145,71,168,.12) 0%, transparent 60%),
+        var(--bg);
+    }
+    body.dialog-open{overflow:hidden}
+    a{color:var(--accent2)}
+    code{font-family:var(--mono)}
     .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+    /* top bar */
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.1rem;
+      color:#fff;background:linear-gradient(135deg,var(--accent),var(--warm));box-shadow:0 8px 24px rgba(190,63,80,.35)}
+    .brand h1{margin:0;font-size:1.05rem;letter-spacing:.01em}
+    .brand p{margin:0;color:var(--soft);font-size:.78rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:11px;border:1px solid var(--border);
+      background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none;transition:.18s transform,.18s border-color,.18s background,.18s filter}
+    .btn:hover{transform:translateY(-1px);border-color:var(--violet)}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#e20342);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(226,3,66,.28)}
+    .btn.primary:hover{filter:brightness(1.08)}
+    .btn.teal{background:rgba(20,185,181,.12);border-color:rgba(20,185,181,.35);color:#9ff0ed}
+    .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .install-btn[hidden]{display:none}
+
     /* hero */
-    .hero{padding:42px 0 28px;position:relative;overflow:hidden}
-    .hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:end}
-    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(124,92,255,.18);color:#cdbfff;border:1px solid rgba(124,92,255,.35);padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
-    h1{margin:0;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
-    h1 .grad{background:linear-gradient(135deg,#c4b5fd 0%,#5eead4 45%,#fda4af 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero p.lead{margin:14px 0 0;max-width:760px;color:var(--muted);font-size:1.05rem}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:.18s transform,.18s border-color,.18s background}
-    .btn:hover{transform:translateY(-1px);border-color:#6d7bc0}
-    .btn.primary{background:linear-gradient(135deg,#7c5cff,#5b8def);border-color:transparent;color:white;box-shadow:0 6px 20px rgba(124,92,255,.35)}
-    .btn.primary:hover{filter:brightness(1.06)}
-    .stats-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:20px;padding:20px;backdrop-filter:blur(6px)}
-    .stats-card .big{font-size:2rem;font-weight:800;margin:2px 0}
-    .stats-card .label{color:var(--muted);font-size:.88rem}
-    .progress{height:12px;background:#0c1228;border-radius:999px;overflow:hidden;border:1px solid var(--border);margin:14px 0 8px}
-    .progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#7c5cff,#2dd4bf);border-radius:999px;transition:width .3s}
-    .progress-row{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted)}
-    /* how it works */
-    .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 24px}
-    .how-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:16px}
-    .how-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;margin-bottom:10px;background:rgba(124,92,255,.22);color:#d7ceff}
-    .how-card h3{margin:0 0 4px;font-size:.92rem}
-    .how-card p{margin:0;color:var(--muted);font-size:.82rem}
-    /* toolbar */
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px;position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(180deg,var(--bg) 70%, rgba(11,16,32,0));}
-    .search{flex:1 1 280px;position:relative}
-    .search input{width:100%;padding:13px 14px 13px 42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:.94rem}
-    .search input:focus{outline:2px solid rgba(124,92,255,.5);border-color:#7c5cff}
+    .hero{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:stretch;padding:26px 0 30px}
+    .hero-main{padding:18px 4px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(190,63,80,.14);color:#ffc2c9;border:1px solid rgba(190,63,80,.35);
+      padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.03em;margin-bottom:16px}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent3);box-shadow:0 0 12px var(--accent3)}
+    h2.title{margin:0;font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.025em}
+    h2.title .grad{background:linear-gradient(120deg,#ff8d99 0%,#ffcf8b 42%,#6ee7e3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{margin:16px 0 0;max-width:680px;color:var(--muted);font-size:1.02rem}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .stats-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+    .stats-card .label{color:var(--muted);font-size:.84rem}
+    .stats-card .big{font-size:2.4rem;font-weight:800;line-height:1.1;margin:6px 0 2px;color:#fff}
+    .progress{height:11px;background:#0a0616;border-radius:999px;overflow:hidden;border:1px solid var(--border-soft);margin:14px 0 9px}
+    .progress span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--warm),var(--accent2));transition:width .35s}
+    .progress-row{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted)}
+    .progress-row b{color:var(--ink)}
+    .stats-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);color:var(--soft);font-size:.78rem;line-height:1.6}
+
+    /* guide */
+    .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 34px}
+    .guide-card{background:rgba(255,255,255,.035);border:1px solid var(--border-soft);border-radius:14px;padding:16px}
+    .guide-num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.76rem;margin-bottom:10px;
+      background:rgba(20,185,181,.14);color:#9ff0ed;border:1px solid rgba(20,185,181,.25)}
+    .guide-card h3{margin:0 0 4px;font-size:.92rem}
+    .guide-card p{margin:0;color:var(--muted);font-size:.84rem}
+
+    /* catalog */
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 14px}
+    .section-head h2{margin:0;font-size:1.35rem}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+    .search{flex:1 1 300px;position:relative}
+    .search input{width:100%;padding:12px 14px 12px 40px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+    .search input:focus{outline:2px solid rgba(190,63,80,.45);border-color:var(--accent)}
     .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--soft)}
-    .filter-row{display:flex;gap:8px;flex-wrap:wrap}
-    /* modules */
-    .modules{display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
-    .module{background:linear-gradient(180deg,var(--surface),#131a34);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 2px 0 rgba(255,255,255,.03) inset}
-    .module-head{padding:18px 20px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;cursor:pointer}
-    .module-head:hover{background:rgba(255,255,255,.02)}
-    .module-left{display:flex;gap:14px;align-items:flex-start}
-    .mod-num{min-width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(45,212,191,.2));color:#e6deff;border:1px solid rgba(124,92,255,.3)}
-    .module h2{margin:0;font-size:1.1rem;line-height:1.25}
-    .module .goal{margin:6px 0 0;color:var(--muted);font-size:.9rem}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .chip{font-size:.74rem;padding:4px 9px;border-radius:999px;background:#1a2348;border:1px solid #2f3a6a;color:#c3ccef;font-weight:600}
-    .chip.accent{background:rgba(45,212,191,.12);color:#8eeadb;border-color:rgba(45,212,191,.28)}
-    .module-right{text-align:right;color:var(--muted);font-size:.84rem;white-space:nowrap;padding-top:4px}
-    .module-right .count{font-weight:700;color:var(--ink)}
-    .chev{display:inline-block;margin-top:8px;font-size:1rem;color:var(--soft);transition:transform .2s}
-    .module.open .chev{transform:rotate(90deg)}
-    .module-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
-    .module.open .module-body{display:block}
-    /* exercise */
-    .exercise{margin-top:16px;background:var(--bg2);border:1px solid #2a3560;border-radius:16px;padding:18px}
-    .exercise.done{border-color:rgba(52,211,153,.4);background:linear-gradient(180deg,#112421,#101b30)}
-    .ex-top{display:flex;gap:14px;align-items:flex-start}
-    .check-wrap{padding-top:2px}
-    .check-wrap input{width:22px;height:22px;accent-color:var(--good);cursor:pointer}
-    .ex-title{margin:0;font-size:1.02rem}
-    .ex-id{color:var(--accent2);font-family:var(--mono);font-size:.78rem;font-weight:500;margin-right:6px}
-    .why{margin:10px 0 14px;padding:12px 14px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.2);border-radius:10px;color:#ddd6ff;font-size:.9rem}
+    .modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:34px}
+    .module-card{position:relative;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--border);
+      border-radius:18px;padding:18px;cursor:pointer;box-shadow:0 2px 0 rgba(255,255,255,.03) inset;transition:.18s transform,.18s border-color,.18s box-shadow}
+    .module-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+    .module-card:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+    .card-top{display:flex;align-items:center;gap:10px}
+    .mod-num{min-width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:.85rem;
+      color:#fff;background:linear-gradient(135deg,rgba(190,63,80,.9),rgba(255,127,65,.75));border:1px solid rgba(226,3,66,.4)}
+    .mod-label{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--soft)}
+    .module-card h3{margin:0;font-size:1.02rem;line-height:1.3}
+    .module-card .goal{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+    .chips{display:flex;gap:7px;flex-wrap:wrap}
+    .chip{font-size:.7rem;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-weight:600}
+    .chip.done{background:rgba(20,185,181,.12);color:#9ff0ed;border-color:rgba(20,185,181,.3)}
+    .chip.journal{background:rgba(200,233,103,.1);color:#e2f5a8;border-color:rgba(200,233,103,.25)}
+    .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--border-soft);
+      color:var(--accent2);font-size:.82rem;font-weight:700}
+    .card-foot .count{color:var(--muted);font-weight:600}
+    .no-results{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:16px;grid-column:1/-1}
+
+    /* lesson dialog */
+    dialog.lesson-dialog{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);box-shadow:none}
+    dialog.lesson-dialog::backdrop{background:rgba(5,3,12,.88);backdrop-filter:blur(5px)}
+    .dialog-shell{height:100%;display:grid;grid-template-rows:auto 1fr auto;background:var(--bg)}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid var(--border);background:rgba(24,15,44,.92)}
+    .dialog-head .kicker{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase}
+    .dialog-head h2{margin:2px 0 0;font-size:1.12rem;line-height:1.25}
+    .dialog-head .sub{color:var(--muted);font-size:.8rem;margin-top:2px}
+    .safety{display:flex;align-items:center;gap:8px;color:#ffd0a9;font-size:.76rem;margin-top:8px;flex-wrap:wrap}
+    .safety code{background:rgba(255,127,65,.1);border:1px solid rgba(255,127,65,.25);padding:2px 7px;border-radius:6px}
+    .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);font-size:1.2rem;cursor:pointer;line-height:1}
+    .icon-btn:hover{border-color:var(--accent)}
+    .dialog-main{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0}
+    .dialog-side{border-right:1px solid var(--border);background:var(--bg2);overflow:auto;padding:14px 12px}
+    .side-title{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--soft);text-transform:uppercase;margin:4px 8px 10px}
+    .ex-nav{display:flex;flex-direction:column;gap:5px}
+    .nav-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;
+      background:transparent;color:var(--muted);font:inherit;font-size:.83rem;cursor:pointer}
+    .nav-item:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+    .nav-item.active{background:rgba(190,63,80,.14);border-color:rgba(190,63,80,.35);color:#fff}
+    .nav-item .n{min-width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--surface3);font-size:.7rem;font-weight:800;color:#d9d0e8}
+    .nav-item.done .n{background:rgba(124,214,153,.2);color:var(--good)}
+    .nav-item.journal-nav{margin-top:12px;border-top:1px solid var(--border);padding-top:14px;border-radius:0}
+    .nav-item.journal-nav.active{border-radius:10px;background:rgba(200,233,103,.1);border-color:rgba(200,233,103,.3)}
+    .dialog-content{overflow:auto;padding:24px 28px 40px;scroll-behavior:smooth}
+    .content-inner{max-width:820px;margin:0 auto}
+    .ex-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border-soft)}
+    .ex-id{font-family:var(--mono);color:var(--accent2);font-size:.76rem;font-weight:500}
+    .ex-head h3{margin:4px 0 0;font-size:1.5rem;line-height:1.2}
+    .outcome{margin:8px 0 0;color:var(--lime);font-size:.9rem;font-weight:600}
+    .why{margin:14px 0 20px;padding:12px 14px;background:rgba(190,63,80,.1);border:1px solid rgba(190,63,80,.24);border-radius:11px;color:#f0d5da;font-size:.9rem}
     .why strong{color:#fff}
-    .section-label{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+    .section-label{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:20px 0 12px;display:flex;align-items:center;gap:10px}
     .section-label::after{content:'';height:1px;background:var(--border);flex:1}
-    /* steps */
-    .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-    .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed #28325c}
-    .step:last-child{border-bottom:none;padding-bottom:0}
-    .step-n{min-width:28px;height:28px;border-radius:8px;background:#232d57;color:#cfd7ff;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800}
+    .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+    .step{display:flex;gap:14px;padding:14px;border:1px solid var(--border-soft);border-radius:13px;background:var(--surface)}
+    .step-n{min-width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.76rem;font-weight:800;background:rgba(145,71,168,.2);color:#e0c8ee;border:1px solid rgba(145,71,168,.35)}
     .step-content{flex:1;min-width:0}
-    .step-text{margin:0 0 8px;font-size:.93rem}
-    .cmd-block{position:relative;background:#0a0f1f;border:1px solid #303b68;border-radius:10px;margin:8px 0;overflow:hidden}
-    .cmd-block pre{margin:0;padding:14px 44px 14px 14px;overflow-x:auto;font-family:var(--mono);font-size:.86rem;line-height:1.6;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
+    .step-text{margin:0 0 8px;font-size:.94rem}
+    .cmd-block{position:relative;background:#0a0616;border:1px solid var(--border);border-radius:10px;margin:8px 0;overflow:hidden}
+    .cmd-block .cmd-label{position:absolute;top:0;left:0;padding:4px 10px;background:rgba(190,63,80,.16);color:#ffb9c1;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-bottom-right-radius:8px}
+    .cmd-block pre{margin:0;padding:30px 46px 13px 14px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
     .cmd-block .prompt{color:#7dd3fc;user-select:none}
-    .copy-btn{position:absolute;top:8px;right:8px;background:#1d274f;color:#c9d2f0;border:1px solid #3a4678;border-radius:7px;padding:5px 8px;font-size:.72rem;font-family:var(--sans);cursor:pointer}
-    .copy-btn:hover{background:#2a3563}
-    .expect,.note{font-size:.84rem;margin:8px 0 0;padding:9px 11px;border-radius:8px}
-    .expect{background:rgba(45,212,191,.08);color:#bceee6;border-left:3px solid #2dd4bf}
-    .note{background:rgba(255,207,92,.08);color:#f7e7b0;border-left:3px solid #ffcf5c}
-    .expect .lbl,.note .lbl{font-weight:700;margin-right:4px}
-    /* info boxes */
+    .copy-btn{position:absolute;top:7px;right:7px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font:inherit;font-size:.7rem;cursor:pointer}
+    .copy-btn:hover{background:var(--surface3);color:#fff}
+    .expect,.note{font-size:.84rem;margin:8px 0 0;padding:9px 12px;border-radius:9px}
+    .expect{background:rgba(20,185,181,.09);color:#bceee6;border-left:3px solid var(--accent2)}
+    .note{background:rgba(255,127,65,.08);color:#f8dcb5;border-left:3px solid var(--warm)}
+    .expect b,.note b{margin-right:5px}
     .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-    .info-box{padding:13px 14px;border-radius:10px;border:1px solid var(--border);background:#141c38}
+    .info-box{padding:13px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface)}
     .info-box h4{margin:0 0 8px;font-size:.84rem}
-    .info-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:.86rem}
+    .info-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:.85rem}
     .info-box li{margin:4px 0}
-    .info-box.check-box{border-color:rgba(255,207,92,.25);background:rgba(255,207,92,.05)}
-    .info-box.check-box h4{color:#ffd97a}
-    .info-box.mistake-box{border-color:rgba(255,122,182,.22);background:rgba(255,122,182,.05)}
-    .info-box.mistake-box h4{color:#ffb3d4}
-    .terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-    .term{font-size:.72rem;padding:4px 8px;border-radius:6px;background:#1b2448;color:#b9c6ea;border:1px solid #2d3968}
-    details.notes{margin-top:14px}
-    details.notes summary{cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600}
-    details.notes textarea{width:100%;min-height:76px;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0d1328;color:var(--ink);font:inherit;font-size:.9rem;resize:vertical}
-    .footer{padding:20px 0 50px;color:var(--muted);font-size:.86rem}
-    .footer a{color:#b8a7ff}
-    .no-results{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:16px}
-    @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}}
-    @media (max-width: 600px){.how{grid-template-columns:1fr}.module-head{flex-direction:column}.module-right{text-align:left}.toolbar{position:static}.step{gap:10px}.ex-top{gap:10px}}
+    .info-box.check-box{border-color:rgba(200,233,103,.25);background:rgba(200,233,103,.05)}
+    .info-box.check-box h4{color:var(--lime)}
+    .info-box.mistake-box{border-color:rgba(226,3,66,.25);background:rgba(226,3,66,.05)}
+    .info-box.mistake-box h4{color:#ff9aa7}
+    .terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+    .term{font-size:.72rem;padding:4px 8px;border-radius:6px;background:var(--surface2);color:#c8bdd8;border:1px solid var(--border)}
+    .done-row{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 14px;border-radius:11px;background:rgba(124,214,153,.07);border:1px solid rgba(124,214,153,.25);cursor:pointer}
+    .done-row input{width:20px;height:20px;accent-color:var(--good);cursor:pointer}
+    .done-row span{font-size:.9rem;font-weight:700}
+    .my-notes{margin-top:14px}
+    .my-notes summary{cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600}
+    .my-notes textarea,.journal-textarea{width:100%;min-height:90px;margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:#0d0819;color:var(--ink);font:inherit;font-size:.9rem;resize:vertical}
+    .my-notes textarea:focus,.journal-textarea:focus,.search input:focus{outline:none;border-color:var(--accent)}
+    .journal-intro{padding:14px 16px;background:rgba(200,233,103,.07);border:1px solid rgba(200,233,103,.24);border-radius:12px;color:#e8f6bc;font-size:.9rem;margin-bottom:18px}
+    .journal-card{padding:16px;border-radius:13px;border:1px solid var(--border);background:var(--surface);margin-bottom:14px}
+    .journal-card h4{margin:0 0 8px;font-size:.98rem;line-height:1.4}
+    .journal-card .question-n{font-family:var(--mono);color:var(--lime);font-size:.76rem;margin-right:8px}
+    .saved{font-size:.72rem;color:var(--good);margin-top:6px;min-height:1em}
+    .journal-summary{margin-top:14px;padding:14px;border-radius:12px;border:1px dashed var(--border);color:var(--muted);font-size:.86rem}
+
+    .dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 22px;border-top:1px solid var(--border);background:rgba(24,15,44,.92)}
+    .dialog-foot .foot-note{color:var(--soft);font-size:.78rem}
+
+    /* footer + responsive */
+    .footer{padding:18px 20px 44px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--border-soft)}
+    .footer code{background:var(--surface2);padding:2px 6px;border-radius:5px}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .guide{grid-template-columns:1fr}
+      .dialog-main{grid-template-columns:1fr}
+      .dialog-side{border-right:none;border-bottom:1px solid var(--border);padding:10px 14px}
+      .ex-nav{flex-direction:row;overflow-x:auto;gap:7px}
+      .nav-item{white-space:nowrap;flex:0 0 auto}
+      .nav-item.journal-nav{border-top:none;margin-top:0;padding-top:9px;border-radius:10px}
+      .side-title{display:none}
+    }
+    @media (max-width:600px){
+      .topbar{padding:14px 16px}
+      .hero{padding-top:12px}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .toolbar{position:static}
+      .dialog-head,.dialog-foot{padding:12px 14px}
+      .dialog-content{padding:18px 16px 30px}
+      .ex-head h3{font-size:1.25rem}
+      .info-grid{grid-template-columns:1fr}
+      .step{gap:10px;padding:12px}
+      .foot-note{display:none}
+    }
   </style>
 </head>
 <body>
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow"><span>●</span> Beginner friendly • hands-on • made for this machine</div>
-        <h1>Learn Linux by <span class="grad">actually doing it.</span></h1>
-        <p class="lead">Simple, step-by-step exercises to follow along with <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a>. Built to help you use the terminal confidently and get job-ready for <strong>Application Support (Operations)</strong>.</p>
+  <header class="topbar wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">&gt;_</div>
+      <div><h1>Linux Path Trainer</h1><p>Omarchy · Aetheria theme · hands-on practice</p></div>
+    </div>
+    <button class="btn install-btn" id="installBtn" hidden type="button">⬇ Install app</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="dot"></span> Beginner friendly · one module at a time · made for this machine</div>
+        <h2 class="title">Learn Linux by <span class="grad">doing it step by step.</span></h2>
+        <p class="lead">Pick a module below. It opens in a focused lesson dialog where you work through one exercise at a time in your real terminal — then answer two journal questions to check your understanding. Built to follow <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a> and prepare you for <strong>Application Support (Operations)</strong>.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#modules" id="startBtn">Start learning</a>
+          <button class="btn primary" id="startBtn" type="button">Start module 1 →</button>
           <a class="btn" href="https://linux-path.com" target="_blank" rel="noopener">Open linux-path.com ↗</a>
         </div>
       </div>
-      <div class="stats-card">
+      <aside class="stats-card">
         <div class="label">Your progress</div>
         <div class="big" id="statBig">0%</div>
         <div class="progress"><span id="progressFill"></span></div>
-        <div class="progress-row"><span id="progressText">0 / 0 exercises done</span><span id="progressMod">0 / 0 modules</span></div>
-        <div class="label" style="margin-top:14px; font-size:.8rem; line-height:1.6">Progress is saved in this browser on your device. No account needed.</div>
-      </div>
-    </div>
-  </div>
+        <div class="progress-row"><span><b id="progressText">0 / 0</b> exercises</span><span><b id="progressMod">0 / 0</b> modules</span></div>
+        <div class="stats-note">Saved in this browser on this device. No account, no sync — your checkboxes, notes, and journal answers stay here.</div>
+      </aside>
+    </section>
 
-  <div class="wrap">
-    <div class="how">
-      <div class="how-card"><div class="how-num">1</div><h3>Read the lesson</h3><p>Open the matching topic on linux-path.com for the concept.</p></div>
-      <div class="how-card"><div class="how-num">2</div><h3>Type the commands</h3><p>Use your real terminal. Typing builds muscle memory.</p></div>
-      <div class="how-card"><div class="how-num">3</div><h3>Check the result</h3><p>Compare what you see with the expected output and notes.</p></div>
-      <div class="how-card"><div class="how-num">4</div><h3>Mark it done</h3><p>Tick the checkbox and write a quick note for yourself.</p></div>
-    </div>
+    <section class="guide" aria-label="How this trainer works">
+      <div class="guide-card"><div class="guide-num">1</div><h3>Open a module dialog</h3><p>Each module opens as a focused lesson — not another endless accordion list.</p></div>
+      <div class="guide-card"><div class="guide-num">2</div><h3>Follow one step at a time</h3><p>Type each command yourself and compare it with “What you should see”.</p></div>
+      <div class="guide-card"><div class="guide-num">3</div><h3>Reflect before you leave</h3><p>Two journal questions at the end of every module make sure the ideas stuck.</p></div>
+    </section>
 
-    <div class="toolbar">
-      <div class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search exercises... (try: permissions, logs, grep, systemctl, network)" aria-label="Search exercises" />
+    <section id="catalog">
+      <div class="section-head">
+        <div><h2>Choose a module</h2><p>Click a card to open its lesson dialog.</p></div>
+        <span class="chip">12 modules · 36 exercises · 24 journal questions</span>
       </div>
-      <div class="filter-row">
-        <button class="btn" id="expandAll" type="button">Expand all</button>
-        <button class="btn" id="collapseAll" type="button">Collapse</button>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search exercises… (try grep, permissions, systemctl, DNS)" aria-label="Search exercises" />
+        </div>
         <button class="btn" id="showTodo" type="button">Show todo only</button>
-        <button class="btn" id="resetProgress" type="button">Reset</button>
+        <button class="btn" id="resetProgress" type="button">Reset progress</button>
       </div>
-    </div>
+      <div id="modules" class="modules"></div>
+    </section>
+  </main>
 
-    <div id="modules" class="modules"></div>
-    <div class="footer">
-      <p><strong>Safe practice rule:</strong> do exercises in <code style="font-family:var(--mono);background:#1a2348;padding:2px 6px;border-radius:5px">/tmp/opencode/lab</code>. Read commands before running them, especially with <code style="font-family:var(--mono);background:#1a2348;padding:2px 6px;border-radius:5px">sudo</code>. Never run destructive commands on real system files.</p>
-      <p>Made as a local companion for <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a>. Content is original beginner practice material. <span id="machineNote"></span></p>
+  <footer class="footer wrap">
+    <p><strong>Safe practice rule:</strong> work in <code>/tmp/opencode/lab</code>. Read every command before pressing Enter, especially anything with <code>sudo</code>. Never run destructive commands on real system files.</p>
+    <p>Made as a local companion for <a href="https://linux-path.com" target="_blank" rel="noopener">linux-path.com</a>. Content is original beginner practice material. <span id="machineNote"></span></p>
+  </footer>
+
+  <dialog id="lessonDialog" class="lesson-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <div class="kicker" id="dialogKicker">Module 1</div>
+          <h2 id="dialogTitle">Lesson</h2>
+          <div class="sub" id="dialogSub">Exercise 1 of 3</div>
+          <div class="safety"><span>⚠ Practice area:</span><code>/tmp/opencode/lab</code><span>· read commands before Enter · use sudo only when asked</span></div>
+        </div>
+        <button class="icon-btn close-btn" id="closeDialog" type="button" aria-label="Close lesson">×</button>
+      </header>
+      <div class="dialog-main">
+        <aside class="dialog-side">
+          <div class="side-title">In this module</div>
+          <nav class="ex-nav" id="exNav" aria-label="Exercises in this module"></nav>
+        </aside>
+        <div class="dialog-content" id="dialogContent"></div>
+      </div>
+      <footer class="dialog-foot">
+        <span class="foot-note">Tip: use Tab to complete commands, ↑ for history, q to leave man/less, Ctrl+C to stop.</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="prevBtn" type="button">← Previous</button>
+          <button class="btn primary" id="nextBtn" type="button">Next exercise →</button>
+        </div>
+      </footer>
     </div>
-  </div>
+  </dialog>
+
   <script>
-    const STORAGE_KEY = 'linux-path-trainer-v2';
+    const STORAGE_KEY = 'linux-path-trainer-v3';
+    const OLD_KEY = 'linux-path-trainer-v2';
     let DATA = null;
     let state = loadState();
     let showTodoOnly = false;
+    let deferredPrompt = null;
+    let currentModule = null;
+    let currentIndex = 0;
 
     function loadState() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { done:{}, notes:{}, open:{} }; }
-      catch { return { done:{}, notes:{}, open:{} }; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) return { done: saved.done || {}, notes: saved.notes || {}, journals: saved.journals || {} };
+        const old = JSON.parse(localStorage.getItem(OLD_KEY));
+        if (old) return { done: old.done || {}, notes: old.notes || {}, journals: {} };
+      } catch {}
+      return { done:{}, notes:{}, journals:{} };
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function inlineMd(s){
       return esc(s)
-        .replace(/`([^`]+)`/g, '<code style="font-family:var(--mono);background:#1a2348;padding:1px 6px;border-radius:5px;color:#d7e3ff;font-size:.92em">$1</code>')
+        .replace(/`([^`]+)`/g, '<code style="font-family:var(--mono);background:rgba(145,71,168,.14);padding:1px 5px;border-radius:5px;color:#e2d2f2;font-size:.92em">$1</code>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
     }
+    function modNumber(m){ return DATA.modules.indexOf(m) + 1; }
+    function doneCount(m){ return m.exercises.filter(ex => state.done[ex.id]).length; }
+    function journalDone(m){ return !!(state.journals[m.id] && Object.values(state.journals[m.id]).some(v => String(v).trim())); }
 
     async function init() {
       const res = await fetch('data/exercises.json');
       DATA = await res.json();
       document.getElementById('machineNote').textContent = DATA.machineNote || '';
-      // open first module by default
-      if (Object.keys(state.open).length === 0 && DATA.modules[0]) state.open[DATA.modules[0].id] = true;
-      render();
+      renderHome();
       bindToolbar();
+      bindDialog();
       registerSW();
+      setupInstall();
     }
 
-    function allExercises(){ return DATA.modules.flatMap(m => m.exercises); }
+    function updateProgress() {
+      const all = DATA.modules.flatMap(m => m.exercises);
+      const done = all.filter(ex => state.done[ex.id]).length;
+      const pct = all.length ? Math.round((done/all.length)*100) : 0;
+      document.getElementById('statBig').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${all.length}`;
+      document.getElementById('progressMod').textContent = `${DATA.modules.filter(m => doneCount(m) === m.exercises.length).length} / ${DATA.modules.length}`;
+    }
 
-    function render() {
+    function renderHome() {
+      updateProgress();
       const q = document.getElementById('search').value.trim().toLowerCase();
       const container = document.getElementById('modules');
       container.innerHTML = '';
-      const all = allExercises();
-      const doneCount = all.filter(ex => state.done[ex.id]).length;
-      const pct = all.length ? Math.round((doneCount/all.length)*100) : 0;
-      document.getElementById('progressFill').style.width = pct + '%';
-      document.getElementById('statBig').textContent = pct + '%';
-      document.getElementById('progressText').textContent = `${doneCount} / ${all.length} exercises done`;
-      const modsDone = DATA.modules.filter(m => m.exercises.every(ex => state.done[ex.id])).length;
-      document.getElementById('progressMod').textContent = `${modsDone} / ${DATA.modules.length} modules`;
-
       let shown = 0;
-      DATA.modules.forEach((m, mi) => {
-        const exercises = m.exercises.filter(ex => {
+      DATA.modules.forEach(m => {
+        const matches = (m, ex) => {
           if (showTodoOnly && state.done[ex.id]) return false;
           if (!q) return true;
-          const hay = [m.title,m.goal,m.chapter,ex.title,ex.why,ex.observe,ex.check,...(ex.terms||[]),...(ex.mistakes||[]),...(m.siteLessons||[]),...(ex.steps||[]).map(s=>[s.text,s.cmd,s.expect,s.note].join(' '))].join(' ').toLowerCase();
+          const hay = [m.title, m.goal, m.chapter, ex.title, ex.why, ex.outcome, ex.observe, ex.check,
+            ...(ex.terms||[]), ...(ex.mistakes||[]), ...(m.siteLessons||[]), ...(m.journalQuestions||[]),
+            ...(ex.steps||[]).map(s => [s.text, s.cmd, s.expect, s.note].join(' '))].join(' ').toLowerCase();
           return hay.includes(q);
-        });
+        };
+        const exercises = m.exercises.filter(ex => matches(m, ex));
         if ((q || showTodoOnly) && exercises.length === 0) return;
         shown += exercises.length;
-
-        const modDone = m.exercises.filter(ex => state.done[ex.id]).length;
-        const isOpen = !!state.open[m.id] || ((q || showTodoOnly) && exercises.length > 0);
-        const mod = document.createElement('section');
-        mod.className = 'module' + (isOpen ? ' open' : '');
-        mod.innerHTML = `
-          <div class="module-head" role="button" tabindex="0" aria-expanded="${isOpen}">
-            <div class="module-left">
-              <div class="mod-num">${mi+1}</div>
-              <div>
-                <h2>${esc(m.title.replace(/^Module \d+\s+[—-]\s+/,''))}</h2>
-                <p class="goal">${esc(m.goal)}</p>
-                <div class="chips">
-                  <span class="chip accent">${modDone}/${m.exercises.length} done</span>
-                  ${(m.siteLessons||[]).slice(0,4).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}
-                  ${(m.siteLessons||[]).length>4?`<span class="chip">+${m.siteLessons.length-4} more</span>`:''}
-                </div>
-              </div>
-            </div>
-            <div class="module-right"><div class="count">Module ${mi+1}</div><div class="chev">▶</div></div>
+        const n = modNumber(m);
+        const done = doneCount(m);
+        const card = document.createElement('article');
+        card.className = 'module-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open module ${n}: ${m.title}`);
+        card.innerHTML = `
+          <div class="card-top"><div class="mod-num">${String(n).padStart(2,'0')}</div><div class="mod-label">MODULE ${n}</div></div>
+          <h3>${esc(m.title.replace(/^Module \d+\s+[—-]\s+/,''))}</h3>
+          <p class="goal">${esc(m.goal)}</p>
+          <div class="chips">
+            <span class="chip ${done === m.exercises.length ? 'done' : ''}">${done}/${m.exercises.length} done</span>
+            <span class="chip ${journalDone(m) ? 'journal' : ''}">${journalDone(m) ? '✓ journal' : '2 journal questions'}</span>
+            ${(m.siteLessons||[]).slice(0,2).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}
           </div>
-          <div class="module-body"></div>`;
-        const head = mod.querySelector('.module-head');
-        const toggle = () => { state.open[m.id] = !state.open[m.id]; saveState(); render(); };
-        head.addEventListener('click', (e)=>{ if(e.target.closest('a,button,input,textarea')) return; toggle(); });
-        head.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); toggle(); } });
-        const body = mod.querySelector('.module-body');
-
-        exercises.forEach(ex => {
-          const done = !!state.done[ex.id];
-          const exEl = document.createElement('article');
-          exEl.className = 'exercise' + (done ? ' done' : '');
-          exEl.id = ex.id;
-          const stepsHtml = (ex.steps||[]).map((s, i) => {
-            const cmd = s.cmd ? `
-              <div class="cmd-block">
-                <button class="copy-btn" type="button" data-cmd="${esc(s.cmd)}">Copy</button>
-                <pre><span class="prompt">$ </span>${esc(s.cmd)}</pre>
-              </div>` : '';
-            const expect = s.expect ? `<div class="expect"><span class="lbl">What you should see:</span> ${inlineMd(s.expect)}</div>` : '';
-            const note = s.note ? `<div class="note"><span class="lbl">Note:</span> ${inlineMd(s.note)}</div>` : '';
-            return `<li class="step">
-              <div class="step-n">${i+1}</div>
-              <div class="step-content">
-                <p class="step-text">${inlineMd(s.text)}</p>
-                ${cmd}${expect}${note}
-              </div>
-            </li>`;
-          }).join('');
-
-          const mistakes = (ex.mistakes&&ex.mistakes.length) ? `
-            <div class="info-box mistake-box"><h4>⚠ Common mistakes</h4><ul>${ex.mistakes.map(x=>`<li>${inlineMd(x)}</li>`).join('')}</ul></div>` : '';
-          const checks = `
-            <div class="info-box check-box"><h4>✅ Check yourself</h4><ul><li>${inlineMd(ex.check)}</li></ul></div>`;
-          const terms = (ex.terms&&ex.terms.length) ? `<div class="terms">${ex.terms.map(t=>`<span class="term">${esc(t)}</span>`).join('')}</div>` : '';
-
-          exEl.innerHTML = `
-            <div class="ex-top">
-              <div class="check-wrap"><input type="checkbox" ${done?'checked':''} aria-label="Mark ${esc(ex.id)} done"></div>
-              <div style="flex:1;min-width:0">
-                <h3 class="ex-title"><span class="ex-id">${esc(ex.id.toUpperCase())}</span>${esc(ex.title)}</h3>
-              </div>
-            </div>
-            <div class="why"><strong>Why this matters:</strong> ${inlineMd(ex.why)}</div>
-            <div class="section-label">Step by step</div>
-            <ol class="steps">${stepsHtml}</ol>
-            <div class="info-grid">
-              ${checks}
-              ${mistakes || `<div class="info-box"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>`}
-            </div>
-            ${mistakes ? `<div class="info-box" style="margin-top:12px"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>` : ''}
-            ${terms}
-            <details class="notes" ${state.notes[ex.id] ? 'open' : ''}>
-              <summary>My notes</summary>
-              <textarea placeholder="Write what you learned, what confused you, or commands to remember...">${esc(state.notes[ex.id]||'')}</textarea>
-            </details>`;
-
-          exEl.querySelector('input[type=checkbox]').addEventListener('change', (e) => {
-            state.done[ex.id] = e.target.checked; saveState(); render();
-            const el = document.getElementById(ex.id); if(el) el.scrollIntoView({block:'nearest'});
-          });
-          exEl.querySelector('textarea').addEventListener('input', (e) => { state.notes[ex.id] = e.target.value; saveState(); });
-          exEl.querySelectorAll('.copy-btn').forEach(btn => {
-            btn.addEventListener('click', async () => {
-              const cmd = btn.getAttribute('data-cmd');
-              try { await navigator.clipboard.writeText(cmd); btn.textContent='Copied!'; }
-              catch { btn.textContent='Copy failed'; }
-              setTimeout(()=>btn.textContent='Copy', 1200);
-            });
-          });
-          body.appendChild(exEl);
-        });
-
-        container.appendChild(mod);
+          <div class="card-foot"><span>Open lesson →</span><span class="count">${m.exercises.length} exercises</span></div>`;
+        const open = () => {
+          const idx = q || showTodoOnly ? Math.max(0, m.exercises.indexOf(exercises[0])) : 0;
+          openModule(m.id, idx);
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        container.appendChild(card);
       });
-
-      if (!container.children.length) {
-        container.innerHTML = `<div class="no-results"><strong>No exercises match.</strong><p>Try a different search like <code style="font-family:var(--mono)">grep</code>, <code style="font-family:var(--mono)">permissions</code>, or <code style="font-family:var(--mono)">systemctl</code>.</p></div>`;
+      if (!shown) {
+        container.innerHTML = `<div class="no-results"><strong>No exercises match.</strong><p>Try <code>grep</code>, <code>permissions</code>, <code>systemctl</code>, or <code>DNS</code>.</p></div>`;
       }
     }
 
-    function bindToolbar(){
-      document.getElementById('search').addEventListener('input', render);
-      document.getElementById('expandAll').addEventListener('click', () => { DATA.modules.forEach(m=>state.open[m.id]=true); saveState(); render(); });
-      document.getElementById('collapseAll').addEventListener('click', () => { DATA.modules.forEach(m=>state.open[m.id]=false); saveState(); render(); });
-      document.getElementById('showTodo').addEventListener('click', (e) => { showTodoOnly = !showTodoOnly; e.target.textContent = showTodoOnly ? 'Showing todo only' : 'Show todo only'; e.target.classList.toggle('primary', showTodoOnly); render(); });
+    function openModule(id, index=0) {
+      currentModule = DATA.modules.find(m => m.id === id);
+      currentIndex = index;
+      renderDialog();
+      const dlg = document.getElementById('lessonDialog');
+      dlg.showModal();
+      document.body.classList.add('dialog-open');
+      document.getElementById('closeDialog').focus();
+    }
+
+    function renderNav() {
+      const m = currentModule;
+      const nav = document.getElementById('exNav');
+      nav.innerHTML = m.exercises.map((ex, i) => `
+        <button class="nav-item ${i === currentIndex ? 'active' : ''} ${state.done[ex.id] ? 'done' : ''}" data-index="${i}" type="button">
+          <span class="n">${state.done[ex.id] ? '✓' : i+1}</span><span>${esc(ex.title)}</span>
+        </button>`).join('') + `
+        <button class="nav-item journal-nav ${currentIndex === m.exercises.length ? 'active' : ''} ${journalDone(m) ? 'done' : ''}" data-index="${m.exercises.length}" type="button">
+          <span class="n">✍</span><span>Reflect & journal</span>
+        </button>`;
+      nav.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => {
+        currentIndex = Number(btn.dataset.index); renderDialog();
+      }));
+    }
+
+    function renderDialog() {
+      const m = currentModule;
+      const total = m.exercises.length;
+      const isJournal = currentIndex >= total;
+      document.getElementById('dialogKicker').textContent = `Module ${modNumber(m)} · ${m.chapter || 'Lesson'}`;
+      document.getElementById('dialogTitle').textContent = m.title.replace(/^Module \d+\s+[—-]\s+/,'');
+      document.getElementById('dialogSub').textContent = isJournal ? 'Reflection · 2 questions' : `Exercise ${currentIndex+1} of ${total} · ${doneCount(m)} done`;
+      renderNav();
+      const content = document.getElementById('dialogContent');
+      if (isJournal) {
+        const saved = state.journals[m.id] || {};
+        content.innerHTML = `<div class="content-inner">
+          <div class="journal-intro"><strong>Before you close this module:</strong> answer both questions in your own words. There is no grading — this is for you. Your answers are saved in this browser.</div>
+          ${m.journalQuestions.map((q,i)=>`<div class="journal-card">
+            <h4><span class="question-n">Q${i+1}</span>${inlineMd(q)}</h4>
+            <textarea class="journal-textarea" data-q="${i}" placeholder="Write your answer here…">${esc(saved[i] || '')}</textarea>
+            <div class="saved" data-saved="${i}">${saved[i] ? '✓ Saved in this browser' : ''}</div>
+          </div>`).join('')}
+          <div class="journal-summary">Exercises completed in this module: <strong>${doneCount(m)} / ${total}</strong>. You can go back with ← Previous if you want to re-check anything.</div>
+        </div>`;
+        content.querySelectorAll('.journal-textarea').forEach(ta => ta.addEventListener('input', () => {
+          if (!state.journals[m.id]) state.journals[m.id] = {};
+          state.journals[m.id][ta.dataset.q] = ta.value;
+          saveState();
+          content.querySelector(`[data-saved="${ta.dataset.q}"]`).textContent = ta.value.trim() ? '✓ Saved in this browser' : '';
+          renderNav();
+        }));
+      } else {
+        const ex = m.exercises[currentIndex];
+        const stepsHtml = ex.steps.map((s, i) => `
+          <li class="step">
+            <div class="step-n">${i+1}</div>
+            <div class="step-content">
+              <p class="step-text">${inlineMd(s.text)}</p>
+              ${s.cmd ? `<div class="cmd-block"><div class="cmd-label">Type this</div><button class="copy-btn" type="button" data-cmd="${esc(s.cmd)}">Copy</button><pre><span class="prompt">$ </span>${esc(s.cmd)}</pre></div>` : ''}
+              ${s.expect ? `<div class="expect"><b>What you should see:</b> ${inlineMd(s.expect)}</div>` : ''}
+              ${s.note ? `<div class="note"><b>Good to know:</b> ${inlineMd(s.note)}</div>` : ''}
+            </div>
+          </li>`).join('');
+        content.innerHTML = `<div class="content-inner">
+          <div class="ex-head">
+            <div><div class="ex-id">${esc(ex.id.toUpperCase())}</div><h3>${esc(ex.title)}</h3><p class="outcome">By the end you can: ${inlineMd(ex.outcome)}</p></div>
+          </div>
+          <div class="why"><strong>Why this matters:</strong> ${inlineMd(ex.why)}</div>
+          <div class="section-label">Step by step</div>
+          <ol class="steps">${stepsHtml}</ol>
+          <div class="info-grid">
+            <div class="info-box check-box"><h4>✅ Check yourself</h4><ul><li>${inlineMd(ex.check)}</li></ul></div>
+            ${ex.mistakes?.length ? `<div class="info-box mistake-box"><h4>⚠ Common mistakes</h4><ul>${ex.mistakes.map(x=>`<li>${inlineMd(x)}</li>`).join('')}</ul></div>`
+              : `<div class="info-box"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>`}
+          </div>
+          ${ex.mistakes?.length ? `<div class="info-box" style="margin-top:12px"><h4>💡 What to notice</h4><ul><li>${inlineMd(ex.observe)}</li></ul></div>` : ''}
+          ${ex.terms?.length ? `<div class="terms">${ex.terms.map(t=>`<span class="term">${esc(t)}</span>`).join('')}</div>` : ''}
+          <label class="done-row"><input type="checkbox" ${state.done[ex.id] ? 'checked' : ''} aria-label="Mark ${esc(ex.id)} done"><span>${state.done[ex.id] ? 'Done — nice work.' : 'Mark this exercise done'}</span></label>
+          <details class="my-notes" ${state.notes[ex.id] ? 'open' : ''}><summary>My notes for this exercise</summary>
+            <textarea placeholder="What did you learn? What was confusing? Which command do you want to remember?">${esc(state.notes[ex.id] || '')}</textarea>
+          </details>
+        </div>`;
+        const cb = content.querySelector('input[type=checkbox]');
+        cb.addEventListener('change', () => {
+          state.done[ex.id] = cb.checked; saveState();
+          cb.nextElementSibling.textContent = cb.checked ? 'Done — nice work.' : 'Mark this exercise done';
+          renderNav(); updateProgress();
+        });
+        content.querySelector('textarea').addEventListener('input', e => { state.notes[ex.id] = e.target.value; saveState(); });
+        content.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = 'Copied!'; }
+          catch { btn.textContent = 'Copy failed'; }
+          setTimeout(() => btn.textContent = 'Copy', 1200);
+        }));
+      }
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      prev.disabled = currentIndex === 0;
+      next.textContent = isJournal ? 'Finish module ✓' : (currentIndex === total - 1 ? 'Reflect & journal →' : 'Next exercise →');
+      content.scrollTop = 0;
+    }
+
+    function bindDialog() {
+      const dlg = document.getElementById('lessonDialog');
+      document.getElementById('closeDialog').addEventListener('click', () => dlg.close());
+      document.getElementById('prevBtn').addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; renderDialog(); } });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentIndex < currentModule.exercises.length) { currentIndex++; renderDialog(); }
+        else dlg.close();
+      });
+      dlg.addEventListener('close', () => { document.body.classList.remove('dialog-open'); renderHome(); });
+      dlg.addEventListener('keydown', e => {
+        if (e.target.matches('textarea, input')) return;
+        if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+        if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+      });
+    }
+
+    function bindToolbar() {
+      document.getElementById('search').addEventListener('input', renderHome);
+      document.getElementById('showTodo').addEventListener('click', e => {
+        showTodoOnly = !showTodoOnly;
+        e.target.textContent = showTodoOnly ? 'Showing todo only' : 'Show todo only';
+        e.target.classList.toggle('primary', showTodoOnly);
+        renderHome();
+      });
       document.getElementById('resetProgress').addEventListener('click', () => {
-        if (confirm('Reset all saved checkboxes and notes in this browser?')) { state = {done:{},notes:{},open:{}}; saveState(); render(); }
+        if (confirm('Reset all checkboxes, notes, and journal answers saved in this browser?')) {
+          state = {done:{},notes:{},journals:{}}; saveState(); renderHome();
+        }
       });
-      document.getElementById('startBtn').addEventListener('click', () => {
-        if (DATA && DATA.modules[0]) { state.open[DATA.modules[0].id] = true; saveState(); render(); }
+      document.getElementById('startBtn').addEventListener('click', () => openModule(DATA.modules[0].id, 0));
+    }
+
+    function setupInstall() {
+      const btn = document.getElementById('installBtn');
+      if (window.matchMedia('(display-mode: standalone)').matches) { btn.hidden = true; return; }
+      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; btn.hidden = false; });
+      btn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.hidden = true;
+        console.log('Install prompt outcome:', outcome);
       });
+      window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.hidden = true; });
     }
 
     async function registerSW(){
       if ('serviceWorker' in navigator) {
-        try { await navigator.serviceWorker.register('./sw.js'); } catch(e) { console.warn('SW reg failed', e); }
+        try { await navigator.serviceWorker.register('./sw.js'); } catch(e) { console.warn('SW registration failed', e); }
       }
     }
 
     init().catch(err => {
-      document.getElementById('modules').innerHTML = `<div class="no-results"><strong>Could not load exercises.</strong><p>${esc(err.message)}</p><p>If you opened this as a file, run a local server:<br><code style="font-family:var(--mono)">cd /home/ptalwar/Projects/linux-path-trainer/public && python3 -m http.server 8010</code></p></div>`;
+      document.getElementById('modules').innerHTML = `<div class="no-results"><strong>Could not load exercises.</strong><p>${esc(err.message)}</p><p>Serve this folder over HTTP:<br><code>cd /home/ptalwar/Projects/linux-path-trainer/public && python3 -m http.server 8010</code></p></div>`;
       console.error(err);
     });
   </script>
