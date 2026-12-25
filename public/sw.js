@@ -1,4 +1,4 @@
-const CACHE = 'linux-path-trainer-v4';
+const CACHE = 'linux-path-trainer-v5';
 const ASSETS = [
   './',
   './index.html',

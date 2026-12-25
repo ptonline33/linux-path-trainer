@@ -40,8 +40,8 @@
     .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
     /* top bar */
-    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px}
-    .brand{display:flex;align-items:center;gap:12px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 240px}
     .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.1rem;
       color:#fff;background:linear-gradient(135deg,var(--accent),var(--warm));box-shadow:0 8px 24px rgba(190,63,80,.35)}
     .brand h1{margin:0;font-size:1.05rem;letter-spacing:.01em}
@@ -53,7 +53,8 @@
     .btn.primary:hover{filter:brightness(1.08)}
     .btn.teal{background:rgba(20,185,181,.12);border-color:rgba(20,185,181,.35);color:#9ff0ed}
     .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-    .install-btn[hidden]{display:none}
+    .install-btn{white-space:nowrap;flex:0 0 auto}
+    .install-btn[hidden]{display:none !important}
     .toast{position:fixed;right:18px;bottom:18px;z-index:50;max-width:370px;padding:14px 16px;border-radius:13px;border:1px solid var(--border);
       background:var(--surface2);box-shadow:var(--shadow);font-size:.85rem;color:var(--ink)}
     .toast strong{display:block;margin-bottom:5px;color:var(--lime);font-size:.9rem}
@@ -209,6 +210,7 @@
     }
     @media (max-width:600px){
       .topbar{padding:14px 16px}
+      .install-btn{width:100%;}
       .hero{padding-top:12px}
       .section-head{align-items:flex-start;flex-direction:column}
       .toolbar{position:static}
@@ -550,7 +552,8 @@
     function setupInstall() {
       const btn = document.getElementById('installBtn');
       const toast = document.getElementById('installToast');
-      if (window.matchMedia('(display-mode: standalone)').matches) { btn.hidden = true; return; }
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) { btn.hidden = true; return; }
       btn.hidden = false;
       window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
       btn.addEventListener('click', async () => {
